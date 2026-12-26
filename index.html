@@ -208,6 +208,39 @@ footer a{color:var(--on-tarmac)}
 footer ul{margin:8px 0 18px;padding-inline-start:20px;display:grid;gap:6px}
 footer .fine{font-size:.9rem;max-width:60rem}
 
+
+/* sample preview + calculator */
+.preview-wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:20px;align-items:stretch;margin-bottom:22px}
+.doc{background:#fff;color:#10151c;border:1px solid var(--border);border-radius:6px;padding:26px 28px;box-shadow:0 14px 34px rgba(16,21,28,.18);position:relative;overflow:hidden}
+.doc::before{content:"";position:absolute;inset:0 auto 0 0;width:8px;background:var(--accent)}
+[dir=rtl] .doc::before{inset:0 0 0 auto}
+.doc .doc-kicker{font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#b45309;font-size:.78rem;margin:0}
+[dir=rtl] .doc .doc-kicker{letter-spacing:0}
+.doc h3{font-family:var(--display);font-size:1.9rem;line-height:1.05;margin:8px 0 4px}
+.doc .doc-meta{display:flex;gap:18px;flex-wrap:wrap;color:#4d5866;font-size:.88rem;border-bottom:2px solid #10151c;padding-bottom:12px;margin-bottom:14px}
+.doc table{border:0;box-shadow:none}
+.doc th{background:#e9ecef}
+.doc th,.doc td{padding:9px 10px;font-size:.9rem}
+.doc .doc-foot{display:flex;justify-content:space-between;gap:12px;color:#4d5866;font-size:.82rem;margin-top:14px}
+.stamp{display:inline-block;border:2px solid var(--mandatory);color:var(--mandatory);font-weight:700;border-radius:6px;padding:2px 10px;transform:rotate(-3deg);text-transform:uppercase;letter-spacing:.08em;font-size:.78rem}
+.preview-side{display:grid;gap:16px}
+.preview-side .card p{margin-bottom:12px}
+.lang-note{border-inline-start:6px solid var(--accent)}
+.calc{display:grid;grid-template-columns:1.25fr .75fr;gap:20px;margin-top:16px;align-items:stretch}
+.calc-items{display:grid;gap:10px}
+.calc-item{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--border);border-radius:10px;padding:13px 15px;cursor:pointer;background:var(--surface)}
+.calc-item input{width:22px;height:22px;flex:none;margin-top:2px;accent-color:var(--ready)}
+.calc-item b{display:block}
+.calc-item span{color:var(--dim);font-size:.93rem}
+.calc-item .amt{margin-inline-start:auto;font-weight:700;white-space:nowrap}
+.calc-total{background:var(--tarmac);color:var(--on-tarmac);border-radius:var(--radius);padding:24px;display:flex;flex-direction:column}
+.calc-total .price{color:var(--accent)}
+.calc-total p{color:var(--on-tarmac-dim)}
+.calc-total ul{margin:12px 0;padding-inline-start:20px;color:var(--on-tarmac-dim);display:grid;gap:6px}
+.calc-total .btn{margin-top:auto;width:100%}
+.save{color:#2fbf71!important;font-weight:700}
+@media (max-width:900px){.preview-wrap,.calc{grid-template-columns:1fr}}
+
 @media (max-width:900px){
   .hero-grid,.checker-layout,.founder,.contact,.bundle{grid-template-columns:1fr}
   .grid3,.steps{grid-template-columns:1fr 1fr}
@@ -343,6 +376,22 @@ footer .fine{font-size:.9rem;max-width:60rem}
   <section id="samples" aria-labelledby="samplesH">
     <h2 class="sec" id="samplesH" data-i18n="samplesTitle">What you actually receive</h2>
     <p class="sub" data-i18n="samplesSub"></p>
+    <div class="preview-wrap">
+      <div class="doc" id="docPreview" aria-label="Sample deliverable preview"></div>
+      <div class="preview-side">
+        <div class="card lang-note">
+          <span class="tag" data-i18n="arabicTag">English · Arabic · Bilingual</span>
+          <h3 data-i18n="arabicTitle">Arabic versions available</h3>
+          <p data-i18n="arabicBody"></p>
+        </div>
+        <div class="card">
+          <span class="tag">PDF</span>
+          <h3 data-i18n="proposalTitle">Proposal, ready to forward</h3>
+          <p data-i18n="proposalBody"></p>
+          <a class="btn btn-dark" href="proposal.pdf" download data-i18n="proposalCta">Download proposal PDF</a>
+        </div>
+      </div>
+    </div>
     <div class="tabs" role="group" aria-label="Samples">
       <button type="button" data-sample="gap" aria-pressed="true" data-i18n="tabGap">Gap report excerpt</button>
       <button type="button" data-sample="sop" aria-pressed="false" data-i18n="tabSop">FOD SOP outline</button>
@@ -363,6 +412,20 @@ footer .fine{font-size:.9rem;max-width:60rem}
     <p class="sub" data-i18n="pricingSub"></p>
     <div class="grid2" id="pkgGrid"></div>
     <div id="bundleGrid"></div>
+    <h3 class="display" style="font-size:1.7rem;margin:34px 0 6px" data-i18n="calcTitle">Build your package</h3>
+    <p class="sub" style="margin-bottom:16px" data-i18n="calcSub"></p>
+    <div class="calc">
+      <div class="calc-items" id="calcItems"></div>
+      <div class="calc-total" aria-live="polite">
+        <span class="tag" style="background:var(--accent);color:var(--on-accent);align-self:flex-start" data-i18n="calcTotalLabel">Your total</span>
+        <p class="price" id="calcTotal">$0</p>
+        <p id="calcApplied"></p>
+        <ul id="calcLines"></ul>
+        <p class="save" id="calcSave"></p>
+        <p style="font-size:.9rem" data-i18n="calcNote"></p>
+        <button type="button" class="btn btn-accent" id="calcCta" data-i18n="calcCta">Enquire with this package</button>
+      </div>
+    </div>
     <p class="notice" data-i18n="trainingHonestyShort"></p>
   </section>
 
@@ -493,6 +556,24 @@ en:{
  fAttach:"Attach my readiness score and top gaps", sendEmail:"Send by email",
  mailtoNote:"This opens your email app addressed to majedja01@gmail.com with the details above filled in — review and send it from there. Nothing is submitted from this page.",
  chEmail:"Email", writeEmail:"Write email", altShatla:"Shatla store", openStore:"Open store", copyHandle:"Copy handle",
+ arabicTag:"English · Arabic · Bilingual", arabicTitle:"Arabic versions available",
+ arabicBody:"Every deliverable can be produced in English, Arabic, or side-by-side bilingual format — SOPs, checklists, training packs and the gap report — with a shared terminology glossary so both versions say the same thing. Your manager approves the final wording in the language your regulator and team actually use.",
+ proposalTitle:"Proposal, ready to forward",
+ proposalBody:"A short PDF with the offer, sample deliverable, Arabic/bilingual options, pricing and scope — made to attach to an email or forward to your accountable manager.",
+ proposalCta:"Download proposal PDF",
+ docKicker:"Sample deliverable — illustrative", docTitle:"SOP Gap Report",
+ docMetaClient:"Client: [your operation]", docMetaDate:"Date: [issue date]", docMetaRef:"Ref: ALK-AUDIT-001",
+ docFinding1:"No named owner for FOD walks at stands 4–7", docFinding2:"Restricted-area signs faded; no inspection record",
+ docRec1:"Assign stand owners; add FOD walk to turnaround checklist", docRec2:"Replace signs; start monthly visual-aids inspection log",
+ docFootLeft:"Prepared for management review and approval", docFootRight:"Page 1 of 12 · Sample",
+ stamp:"Sample",
+ calcTitle:"Build your package",
+ calcSub:"Tick what you need — bundle pricing applies automatically when it saves you money. No payment is taken here; scope and terms are agreed in writing first.",
+ calcTotalLabel:"Your total", calcCta:"Enquire with this package",
+ calcNote:"Fixed founding prices in USD. The SOP Audit is included in the Launch Kit, so it is never charged twice.",
+ calcAppliedBundle:"Best price applied: bundle pricing.", calcAppliedStandard:"Standard package pricing.",
+ calcSave:"You save", calcVs:"vs buying separately", calcEmpty:"Tick at least one item to see your total.",
+ calcAuditIncluded:"SOP Audit — included in Launch Kit ($0)",
  refsTitle:"Public references behind the checklists",
  footerNote:"Generic guidance only, based on the public sources above. Your national regulator's requirements and your aerodrome manual prevail over anything on this page. Nothing here is approved by or affiliated with any airport operator, airline, ICAO or IATA."
 },
@@ -555,6 +636,24 @@ ar:{
  fAttach:"إرفاق درجة جاهزيتي وأهم فجواتي", sendEmail:"إرسال بالبريد",
  mailtoNote:"هذا يفتح تطبيق بريدك موجهاً إلى majedja01@gmail.com مع تعبئة التفاصيل أعلاه — راجعها وأرسلها من هناك. لا يُرسل شيء من هذه الصفحة.",
  chEmail:"البريد", writeEmail:"اكتب بريداً", altShatla:"متجر شتلة", openStore:"افتح المتجر", copyHandle:"نسخ الحساب",
+ arabicTag:"إنجليزي · عربي · ثنائي اللغة", arabicTitle:"نسخ عربية متوفرة",
+ arabicBody:"كل مخرج يمكن إنتاجه بالإنجليزية أو العربية أو بصيغة ثنائية اللغة جنباً إلى جنب — الإجراءات وقوائم الفحص وحزم التدريب وتقرير الفجوات — مع مسرد مصطلحات مشترك لتقول النسختان الشيء نفسه. مديرك يعتمد الصياغة النهائية باللغة التي تستخدمها جهتك التنظيمية وفريقك فعلياً.",
+ proposalTitle:"عرض جاهز للإرسال",
+ proposalBody:"ملف PDF قصير فيه العرض ونموذج المخرج وخيارات العربية وثنائية اللغة والأسعار والنطاق — مصمم لإرفاقه ببريد أو تمريره لمديرك المسؤول.",
+ proposalCta:"تنزيل عرض PDF",
+ docKicker:"نموذج مخرج — توضيحي", docTitle:"تقرير فجوات الإجراءات",
+ docMetaClient:"العميل: [عمليتك]", docMetaDate:"التاريخ: [تاريخ الإصدار]", docMetaRef:"المرجع: ALK-AUDIT-001",
+ docFinding1:"لا مسؤول مُسمّى لجولات FOD عند المواقف 4–7", docFinding2:"لافتات المناطق المقيدة باهتة؛ لا سجل تفتيش",
+ docRec1:"عيّن مسؤولي مواقف؛ أضف جولة FOD لقائمة دوران الطائرة", docRec2:"استبدل اللافتات؛ ابدأ سجل تفتيش شهري للمساعدات البصرية",
+ docFootLeft:"مُعدّ لمراجعة الإدارة واعتمادها", docFootRight:"صفحة 1 من 12 · نموذج",
+ stamp:"نموذج",
+ calcTitle:"ابنِ باقتك",
+ calcSub:"ضع علامة على ما تحتاجه — تُطبق أسعار الحزم تلقائياً عندما توفر عليك. لا يُؤخذ دفع هنا؛ يُتفق على النطاق والشروط كتابةً أولاً.",
+ calcTotalLabel:"مجموعك", calcCta:"استفسر بهذه الباقة",
+ calcNote:"أسعار تأسيسية ثابتة بالدولار. تدقيق الإجراءات مشمول في حقيبة الإطلاق، فلا يُحتسب مرتين أبداً.",
+ calcAppliedBundle:"طُبق أفضل سعر: سعر الحزمة.", calcAppliedStandard:"أسعار الباقات القياسية.",
+ calcSave:"توفر", calcVs:"مقارنة بالشراء منفصلة", calcEmpty:"ضع علامة على بند واحد على الأقل لرؤية مجموعك.",
+ calcAuditIncluded:"تدقيق الإجراءات — مشمول في حقيبة الإطلاق (0 دولار)",
  refsTitle:"المراجع العامة خلف قوائم الفحص",
  footerNote:"إرشاد عام فقط، مبني على المصادر العامة أعلاه. متطلبات جهتك التنظيمية الوطنية ودليل مطارك يتقدمان على أي شيء في هذه الصفحة. لا شيء هنا معتمد من أو تابع لأي مشغّل مطار أو شركة طيران أو ICAO أو IATA."
 }};
@@ -915,6 +1014,72 @@ function renderPricing(){
   });
 }
 
+
+var CALC_ITEMS=[
+ {id:"audit",standalone:499,addon:null,name:{en:"SOP Audit",ar:"تدقيق الإجراءات"},desc:{en:"Written gap report on your current SOPs",ar:"تقرير فجوات مكتوب عن إجراءاتك الحالية"}},
+ {id:"kit",standalone:2500,addon:null,name:{en:"Airside Launch Kit",ar:"حقيبة إطلاق منطقة العمليات"},desc:{en:"Adapted FOD + visual-aids SOPs, checklists, decisions register, mock audit",ar:"إجراءات FOD ومساعدات بصرية مكيّفة وقوائم فحص وسجل قرارات وتدقيق تجريبي"}},
+ {id:"basics",standalone:699,addon:499,name:{en:"Aviation Basics Induction Pack",ar:"حزمة تعريف أساسيات الطيران"},desc:{en:"Draft training materials, 4 modules",ar:"مواد تدريب مسودة، 4 وحدات"}},
+ {id:"safety",standalone:799,addon:599,name:{en:"Airside Safety Induction Pack",ar:"حزمة تعريف سلامة منطقة العمليات"},desc:{en:"Draft training materials, 15 modules",ar:"مواد تدريب مسودة، 15 وحدة"}},
+ {id:"sms",standalone:999,addon:799,name:{en:"SMS Basics Workshop Pack",ar:"حزمة ورشة أساسيات SMS"},desc:{en:"Draft workshop materials, 10 modules",ar:"مواد ورشة مسودة، 10 وحدات"}}
+];
+var calcSel={kit:true,safety:true,sms:true};
+function money(n){ return "$"+n.toLocaleString("en-US"); }
+function calcResult(){
+  var sel=CALC_ITEMS.filter(function(i){return calcSel[i.id];});
+  if(!sel.length) return {total:0,separate:0,lines:[],bundle:false,empty:true};
+  var has=function(id){return !!calcSel[id];};
+  var separate=sel.reduce(function(a,i){return a+i.standalone;},0);
+  var lines=[], total=0, bundle=false;
+  if(has("kit")&&has("safety")&&has("sms")&&has("basics")){
+    total=4250; bundle=true;
+    lines.push((lang==="ar"?"الحزمة الشاملة":"All-in bundle")+" — "+money(4250));
+  } else if(has("kit")&&has("safety")&&has("sms")){
+    total=3750; bundle=true;
+    lines.push((lang==="ar"?"الحزمة التأسيسية":"Founding bundle")+" — "+money(3750));
+  } else {
+    sel.forEach(function(i){
+      var amt=i.standalone;
+      if(has("kit")&&i.addon!==null) amt=i.addon;
+      if(i.id==="audit"&&has("kit")){ lines.push(t().calcAuditIncluded); return; }
+      total+=amt; lines.push(L(i.name)+" — "+money(amt));
+    });
+  }
+  if(has("audit")&&has("kit")&&bundle) lines.push(t().calcAuditIncluded);
+  return {total:total,separate:separate,lines:lines,bundle:bundle,empty:false};
+}
+function renderPreview(){
+  $("docPreview").innerHTML=
+    '<p class="doc-kicker">'+esc(t().docKicker)+'</p><h3>'+esc(t().docTitle)+'</h3>'+
+    '<div class="doc-meta"><span>'+esc(t().docMetaClient)+'</span><span>'+esc(t().docMetaDate)+
+    '</span><span dir="ltr">'+esc(t().docMetaRef)+'</span><span class="stamp">'+esc(t().stamp)+'</span></div>'+
+    '<table><thead><tr><th>'+esc(t().colFinding)+'</th><th>'+esc(t().colSeverity)+'</th><th>'+
+    esc(t().colRecommendation)+'</th></tr></thead><tbody>'+
+    '<tr><td>'+esc(t().docFinding1)+'</td><td class="sev high">'+esc(lang==="ar"?"عالية":"High")+'</td><td>'+esc(t().docRec1)+'</td></tr>'+
+    '<tr><td>'+esc(t().docFinding2)+'</td><td class="sev med">'+esc(lang==="ar"?"متوسطة":"Medium")+'</td><td>'+esc(t().docRec2)+'</td></tr>'+
+    '</tbody></table><div class="doc-foot"><span>'+esc(t().docFootLeft)+'</span><span>'+esc(t().docFootRight)+'</span></div>';
+}
+function renderCalc(){
+  $("calcItems").innerHTML=CALC_ITEMS.map(function(i){
+    var amt=(calcSel.kit&&i.addon!==null)?i.addon:i.standalone;
+    var note=(calcSel.kit&&i.addon!==null)?" ("+esc(t().addonLabel)+")":"";
+    return '<label class="calc-item"><input type="checkbox" data-calc="'+i.id+'"'+(calcSel[i.id]?" checked":"")+
+      '><span><b>'+esc(L(i.name))+'</b><span>'+esc(L(i.desc))+note+'</span></span>'+
+      '<span class="amt">'+money(amt)+'</span></label>';
+  }).join("");
+  document.querySelectorAll("[data-calc]").forEach(function(cb){
+    cb.addEventListener("change",function(){
+      calcSel[cb.getAttribute("data-calc")]=cb.checked;
+      renderCalc(); updateMailto();
+    });
+  });
+  var r=calcResult();
+  $("calcTotal").textContent=money(r.total);
+  $("calcApplied").textContent=r.empty?t().calcEmpty:(r.bundle?t().calcAppliedBundle:t().calcAppliedStandard);
+  $("calcLines").innerHTML=r.lines.map(function(x){return "<li>"+esc(x)+"</li>";}).join("");
+  var save=r.separate-r.total;
+  $("calcSave").textContent=(!r.empty&&save>0)?(t().calcSave+" "+money(save)+" "+t().calcVs+" ("+money(r.separate)+")."):"";
+}
+
 function updateMailto(){
   var s=stats();
   var lines=[];
@@ -925,6 +1090,12 @@ function updateMailto(){
   if(country) lines.push("Country: "+country);
   lines.push("Operation type: "+$("fOperation").value);
   lines.push("Package interest: "+$("fPackage").value);
+  var cr=calcResult();
+  if(!cr.empty){
+    lines.push("Calculator selection: "+cr.lines.join("; "));
+    lines.push("Calculator total: "+money(cr.total)+(cr.bundle?" (bundle pricing)":""));
+    lines.push("Preferred language: English / Arabic / bilingual (delete as needed)");
+  }
   if($("fAttach").checked && s.score!==null){
     lines.push("");
     lines.push("Readiness score: "+s.score+"/100 ("+s.answered+"/24 answered)");
@@ -962,7 +1133,7 @@ function copyText(text, btn){
 
 function renderAll(){
   renderStatic(); renderChecker(); renderScore();
-  renderChecklists(); renderSamples(); renderPacks(); renderPricing();
+  renderChecklists(); renderSamples(); renderPreview(); renderPacks(); renderPricing(); renderCalc();
   updateMailto();
 }
 
@@ -999,6 +1170,10 @@ $("copyHandle").addEventListener("click", function(){ copyText("@majed_on_the_ra
 });
 $("enquiryForm").addEventListener("submit", function(e){ e.preventDefault(); });
 
+$("calcCta").addEventListener("click", function(){
+  updateMailto();
+  document.getElementById("start").scrollIntoView({behavior:"smooth"});
+});
 renderAll();
 </script>
 </body>
