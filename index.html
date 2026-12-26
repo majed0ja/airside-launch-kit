@@ -1,0 +1,1005 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Airside Launch Kit — SOP gap checker, FOD and restricted-area checklists, and draft training packs for small and new airport operators and ground handlers.">
+<link rel="icon" href="data:,">
+<title>Airside Launch Kit — SOP readiness for small airport operators & ground handlers</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light dark;
+  --bg:#e9ecef; --surface:#fff; --surface-alt:#dde2e8; --text:#10151c; --dim:#4d5866;
+  --border:#c6cdd6; --accent:#f5c518; --on-accent:#10151c;
+  --tarmac:#10151c; --tarmac-panel:#171e28; --on-tarmac:#f2f4f7; --on-tarmac-dim:#a7b2c1;
+  --signal:#e85d0c; --ready:#177a49; --mandatory:#c8102e; --radius:12px;
+  --font:"Barlow","IBM Plex Sans Arabic",system-ui,sans-serif;
+  --display:"Barlow Condensed","IBM Plex Sans Arabic",system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#0b0f14;--surface:#171e28;--surface-alt:#1f2937;--text:#f2f4f7;--dim:#a7b2c1;--border:#2b3646;--ready:#2fbf71;--signal:#ff8a3d}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;font-family:var(--font);background:var(--bg);color:var(--text);line-height:1.55;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+button,[role=button],select,summary,input,textarea{min-height:2.5rem;font-family:inherit}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.display{font-family:var(--display);letter-spacing:.01em}
+[dir=rtl] .display{letter-spacing:0}
+
+/* nav */
+header.nav{position:sticky;top:0;z-index:50;background:var(--tarmac);color:var(--on-tarmac);border-bottom:3px solid var(--accent)}
+.nav-in{display:flex;align-items:center;gap:16px;padding:10px 20px;max-width:1120px;margin:0 auto;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--display);font-weight:700;font-size:1.35rem;letter-spacing:.06em;text-transform:uppercase;min-height:44px}
+.brand .mark{width:38px;height:38px;background:var(--accent);border-radius:8px;display:grid;place-items:center;flex:none}
+.brand .mark svg{width:24px;height:24px}
+nav.links{display:flex;gap:4px;flex-wrap:wrap;margin-inline-start:auto}
+nav.links a{text-decoration:none;color:var(--on-tarmac-dim);font-weight:600;font-size:.95rem;padding:10px 10px;border-radius:8px;min-height:44px;display:inline-flex;align-items:center}
+nav.links a:hover{color:var(--on-tarmac);background:var(--tarmac-panel)}
+.lang{display:flex;border:1px solid #3a4656;border-radius:8px;overflow:hidden;flex:none}
+.lang button{background:transparent;color:var(--on-tarmac-dim);border:0;padding:8px 16px;font-weight:700;cursor:pointer;min-height:44px;min-width:56px}
+.lang button[aria-pressed=true]{background:var(--accent);color:var(--on-accent)}
+
+/* hero */
+.hero{background:var(--tarmac);color:var(--on-tarmac)}
+.threshold{height:26px;opacity:.9;background-image:repeating-linear-gradient(90deg,#f2f4f7 0 14px,transparent 14px 28px)}
+.hero-grid{display:grid;grid-template-columns:1.5fr 1fr;gap:36px;padding-top:44px;padding-bottom:52px;align-items:center}
+.kicker{color:var(--accent);font-weight:700;text-transform:uppercase;letter-spacing:.14em;font-size:.85rem;margin:0}
+[dir=rtl] .kicker{letter-spacing:0}
+h1{font-family:var(--display);font-size:clamp(2.4rem,6vw,4rem);line-height:1.02;font-weight:700;margin:14px 0 16px}
+.lede{color:var(--on-tarmac-dim);font-size:1.13rem;max-width:36rem;margin:0 0 26px}
+.cta-row{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;justify-content:center;text-decoration:none;font-weight:700;
+  padding:13px 22px;border-radius:10px;border:2px solid transparent;cursor:pointer;font-size:1rem;min-height:48px}
+.btn-accent{background:var(--accent);color:var(--on-accent)}
+.btn-accent:hover{background:#ffd83d}
+.btn-ghost{background:transparent;color:var(--on-tarmac);border-color:#3a4656}
+.btn-ghost:hover{border-color:var(--on-tarmac-dim)}
+.btn-dark{background:var(--tarmac);color:var(--on-tarmac)}
+.btn-outline{background:transparent;color:var(--text);border-color:var(--border)}
+.btn-outline:hover{border-color:var(--dim)}
+.board{background:var(--tarmac-panel);border:1px solid #2b3646;border-radius:16px;padding:24px;text-align:center}
+.board h2{font-family:var(--display);text-transform:uppercase;letter-spacing:.1em;font-size:1.05rem;color:var(--on-tarmac-dim);margin:0 0 14px}
+[dir=rtl] .board h2{letter-spacing:0}
+.dial{position:relative;width:160px;height:160px;margin:0 auto}
+.dial svg{width:100%;height:100%;transform:rotate(-90deg)}
+.dial .num{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.dial .num b{font-family:var(--display);font-size:3.4rem;line-height:1}
+.dial .num span{font-size:.75rem;font-weight:700;letter-spacing:.14em;color:var(--on-tarmac-dim)}
+.board p{color:var(--on-tarmac-dim);margin:14px 0 0}
+.board .note{font-size:.82rem}
+.taxiway{height:4px;background-image:repeating-linear-gradient(90deg,var(--accent) 0 34px,transparent 34px 58px)}
+
+/* sections */
+section{padding:52px 0 8px}
+h2.sec{font-family:var(--display);font-size:clamp(1.9rem,4vw,2.6rem);line-height:1.05;margin:0 0 10px;font-weight:700}
+.sub{color:var(--dim);max-width:46rem;margin:0 0 26px;font-size:1.05rem}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:22px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.card h3{margin:0 0 8px;font-size:1.15rem}
+.card p{margin:0;color:var(--dim)}
+.tag{display:inline-block;font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+  background:var(--surface-alt);border-radius:6px;padding:3px 9px;margin-bottom:12px}
+[dir=rtl] .tag{letter-spacing:0}
+
+/* founder */
+.founder{display:grid;grid-template-columns:1fr 1.4fr;gap:28px;align-items:start}
+.founder .who{background:var(--tarmac);color:var(--on-tarmac);border-radius:var(--radius);padding:26px}
+.founder .who .name{font-family:var(--display);font-size:2rem;font-weight:700;line-height:1.1;margin:6px 0 4px}
+.founder .who .role{color:var(--accent);font-weight:700;margin:0}
+.creds{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.creds li{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px 18px 16px 46px;position:relative}
+[dir=rtl] .creds li{padding:16px 46px 16px 18px}
+.creds li::before{content:"";position:absolute;inset-inline-start:18px;top:22px;width:12px;height:12px;background:var(--accent);border-radius:3px;transform:rotate(45deg)}
+.honest{margin-top:16px;border:1px dashed var(--dim);border-radius:var(--radius);padding:16px 18px;color:var(--dim);background:var(--surface)}
+
+/* checker */
+.checker-layout{display:grid;grid-template-columns:1.65fr 1fr;gap:20px;align-items:start}
+.domain{margin-bottom:18px}
+.domain-head{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline;margin-bottom:6px}
+.domain-head h3{margin:0;font-size:1.2rem}
+.domain-head .ref{color:var(--dim);font-size:.85rem;font-weight:600}
+.q{border-top:1px solid var(--border);padding:14px 0}
+.q p{margin:0 0 10px;font-weight:500}
+.answers{display:flex;gap:8px;flex-wrap:wrap}
+.answers button{border:2px solid var(--border);background:var(--surface);color:var(--text);border-radius:999px;
+  padding:8px 16px;font-weight:700;cursor:pointer;min-height:44px}
+.answers button:hover{border-color:var(--dim)}
+.answers button[aria-pressed=true][data-v="2"]{background:var(--ready);border-color:var(--ready);color:#fff}
+.answers button[aria-pressed=true][data-v="1"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.answers button[aria-pressed=true][data-v="0"]{background:var(--mandatory);border-color:var(--mandatory);color:#fff}
+.answers button[aria-pressed=true][data-v="na"]{background:var(--dim);border-color:var(--dim);color:#fff}
+.panel{position:sticky;top:84px;background:var(--tarmac);color:var(--on-tarmac);border-radius:16px;padding:24px}
+.panel h3{font-family:var(--display);text-transform:uppercase;letter-spacing:.1em;font-size:1rem;color:var(--on-tarmac-dim);margin:0 0 10px}
+[dir=rtl] .panel h3{letter-spacing:0}
+.panel .big{font-family:var(--display);font-size:4rem;font-weight:700;line-height:1}
+.panel .big small{font-size:1.2rem;color:var(--on-tarmac-dim)}
+.meter{height:10px;background:#2b3646;border-radius:99px;overflow:hidden;margin:14px 0}
+.meter i{display:block;height:100%;width:0;background:var(--accent);border-radius:99px;transition:width .35s ease}
+.panel .band{font-weight:600;margin:0 0 6px}
+.panel .dim{color:var(--on-tarmac-dim);font-size:.92rem}
+.dbar{margin:12px 0}
+.dbar .row{display:flex;justify-content:space-between;font-size:.9rem;font-weight:600;gap:10px}
+.dbar .track{height:7px;background:#2b3646;border-radius:99px;overflow:hidden;margin-top:4px}
+.dbar .track i{display:block;height:100%;background:var(--accent);transition:width .35s ease}
+.panel hr{border:0;border-top:1px solid #2b3646;margin:18px 0}
+.fixes{margin:0;padding-inline-start:20px;display:grid;gap:8px;font-size:.95rem}
+.rec{background:var(--tarmac-panel);border:1px solid #2b3646;border-radius:10px;padding:14px;margin-top:16px}
+.rec b{color:var(--accent)}
+.panel .btn{width:100%;margin-top:14px}
+.linkbtn{background:none;border:0;color:var(--on-tarmac-dim);text-decoration:underline;cursor:pointer;font-weight:600;padding:10px;min-height:44px}
+
+/* tabs + checklists */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.tabs button{border:2px solid var(--border);background:var(--surface);color:var(--text);border-radius:999px;
+  padding:9px 18px;font-weight:700;cursor:pointer;min-height:44px}
+.tabs button[aria-pressed=true]{background:var(--tarmac);color:var(--on-tarmac);border-color:var(--tarmac)}
+.cl-group h3{margin:0 0 10px}
+.cl-items{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.cl-items button{width:100%;text-align:start;display:flex;gap:12px;align-items:flex-start;background:var(--surface);
+  border:1px solid var(--border);border-radius:10px;padding:12px 14px;cursor:pointer;color:var(--text);font-size:.98rem;min-height:48px}
+.cl-items .box{flex:none;width:22px;height:22px;border:2px solid var(--dim);border-radius:6px;display:grid;place-items:center;margin-top:1px;color:#fff;font-weight:700;font-size:.85rem}
+.cl-items button[aria-pressed=true] .box{background:var(--ready);border-color:var(--ready)}
+.cl-items button[aria-pressed=true] .txt{color:var(--dim);text-decoration:line-through}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:16px}
+.toolbar .count{font-weight:700;color:var(--dim)}
+
+/* samples */
+table{width:100%;border-collapse:collapse;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden}
+th,td{text-align:start;padding:13px 16px;border-bottom:1px solid var(--border);vertical-align:top}
+th{background:var(--surface-alt);font-size:.85rem;text-transform:uppercase;letter-spacing:.07em}
+[dir=rtl] th{letter-spacing:0}
+tr:last-child td{border-bottom:0}
+.sev{font-weight:700;white-space:nowrap}
+.sev.high{color:var(--mandatory)} .sev.med{color:var(--signal)}
+ol.outline,ul.plain{margin:0;padding-inline-start:22px;display:grid;gap:9px}
+.decisions{display:grid;gap:10px}
+.decision{display:flex;gap:12px;flex-wrap:wrap;justify-content:space-between;align-items:center}
+.decision .owner{color:var(--dim);font-size:.92rem}
+.pill{font-size:.8rem;font-weight:700;border-radius:999px;padding:4px 12px;white-space:nowrap}
+.pill.open{background:var(--accent);color:var(--on-accent)}
+.pill.decided{background:var(--ready);color:#fff}
+.pill.blocked{background:var(--mandatory);color:#fff}
+
+/* training + pricing */
+.price{font-family:var(--display);font-size:2.6rem;font-weight:700;line-height:1}
+.price small{font-size:1rem;color:var(--dim);font-family:var(--font);font-weight:600}
+.addon{font-weight:700;color:var(--ready);margin-top:4px}
+.pack ul,.pkg ul{margin:14px 0 0;padding-inline-start:20px;display:grid;gap:7px;color:var(--dim)}
+details{margin-top:16px;border-top:1px solid var(--border);padding-top:6px}
+summary{cursor:pointer;font-weight:700;padding:10px 0;min-height:44px}
+details .mod{margin:12px 0}
+details .mod b{display:block;margin-bottom:4px}
+details .mod ul{margin:0;padding-inline-start:20px;color:var(--dim);display:grid;gap:3px}
+.notice{border:1px dashed var(--dim);background:var(--surface);border-radius:var(--radius);padding:15px 18px;color:var(--dim);margin:18px 0}
+.pkg.featured{background:var(--tarmac);color:var(--on-tarmac);border-color:var(--tarmac);outline:3px solid var(--accent)}
+.pkg.featured p,.pkg.featured ul{color:var(--on-tarmac-dim)}
+.pkg .btn{margin-top:20px;width:100%}
+.bundle{display:grid;grid-template-columns:1.6fr 1fr;gap:20px;align-items:center;margin-top:16px}
+.bundle .price{text-align:end}
+.bundle .btn{margin-top:12px}
+
+/* process / faq / contact */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.step .n{font-family:var(--display);font-size:2.2rem;font-weight:700;color:var(--signal);line-height:1}
+.faq details{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:4px 20px 10px;margin:0 0 10px}
+.faq details p{color:var(--dim);margin:4px 0 10px}
+.contact{display:grid;grid-template-columns:1.3fr 1fr;gap:20px;align-items:start}
+form{display:grid;gap:14px}
+label{font-weight:600;display:grid;gap:6px}
+input,select,textarea{border:2px solid var(--border);border-radius:10px;padding:11px 13px;background:var(--surface);color:var(--text);font-size:1rem;width:100%}
+textarea{min-height:110px;resize:vertical}
+.check{display:flex;gap:10px;align-items:center;font-weight:600;min-height:44px}
+.check input{width:22px;height:22px;flex:none;accent-color:var(--ready)}
+.channels{display:grid;gap:12px}
+.channel{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
+.channel b{display:block}
+.channel span{color:var(--dim);font-size:.93rem;word-break:break-all}
+footer{margin-top:60px;background:var(--tarmac);color:var(--on-tarmac-dim);padding:36px 0 44px}
+footer a{color:var(--on-tarmac)}
+footer ul{margin:8px 0 18px;padding-inline-start:20px;display:grid;gap:6px}
+footer .fine{font-size:.9rem;max-width:60rem}
+
+@media (max-width:900px){
+  .hero-grid,.checker-layout,.founder,.contact,.bundle{grid-template-columns:1fr}
+  .grid3,.steps{grid-template-columns:1fr 1fr}
+  .panel{position:static}
+  .bundle .price{text-align:start}
+  nav.links{order:3;width:100%;margin-inline-start:0}
+}
+@media (max-width:600px){
+  .grid3,.grid2,.steps{grid-template-columns:1fr}
+  section{padding-top:40px}
+  .hero-grid{padding-top:32px;padding-bottom:40px}
+  th:nth-child(2),td:nth-child(2){display:none}
+}
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="nav-in">
+    <a class="brand" href="#top" aria-label="Airside Launch Kit">
+      <span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#10151c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg></span>
+      <span data-i18n="brand">Airside Launch Kit</span>
+    </a>
+    <nav class="links" aria-label="Sections">
+      <a href="#checker" data-i18n="navChecker">Gap checker</a>
+      <a href="#checklists" data-i18n="navChecklists">Checklists</a>
+      <a href="#samples" data-i18n="navSamples">Samples</a>
+      <a href="#training" data-i18n="navTraining">Training packs</a>
+      <a href="#pricing" data-i18n="navPricing">Pricing</a>
+      <a href="#start" data-i18n="navContact">Start</a>
+    </nav>
+    <div class="lang" role="group" aria-label="Language / اللغة">
+      <button type="button" id="langEn" aria-pressed="true">EN</button>
+      <button type="button" id="langAr" aria-pressed="false">عربي</button>
+    </div>
+  </div>
+</header>
+
+<div class="hero" id="top">
+  <div class="threshold" aria-hidden="true"></div>
+  <div class="wrap hero-grid">
+    <div>
+      <p class="kicker" data-i18n="heroKicker">For small &amp; new airport operators and ground handlers</p>
+      <h1 data-i18n="heroTitle">Your first airline audit shouldn't be the first time you see your gaps.</h1>
+      <p class="lede" data-i18n="heroSub">Airside Launch Kit turns scattered SOPs into an audit-ready operation: a readiness score in minutes, FOD and restricted-area checklists your team can run tomorrow, and a decisions register that stops launch questions dying in chat threads.</p>
+      <div class="cta-row">
+        <a class="btn btn-accent" href="#checker" data-i18n="heroCta">Run the free gap checker</a>
+        <a class="btn btn-ghost" href="#pricing" data-i18n="heroCta2">See packages &amp; pricing</a>
+      </div>
+    </div>
+    <div class="board">
+      <h2 data-i18n="heroBoard">Airside readiness</h2>
+      <div class="dial" role="img" id="heroDial" aria-label="Readiness score">
+        <svg viewBox="0 0 128 128" aria-hidden="true">
+          <circle cx="64" cy="64" r="52" fill="none" stroke="#2b3646" stroke-width="11"/>
+          <circle id="heroArc" cx="64" cy="64" r="52" fill="none" stroke="#f5c518" stroke-width="11" stroke-linecap="round" stroke-dasharray="326.7" stroke-dashoffset="326.7" style="transition:stroke-dashoffset .4s ease,stroke .4s ease"/>
+        </svg>
+        <div class="num"><b id="heroScore">—</b><span id="heroScoreUnit"></span></div>
+      </div>
+      <p id="heroBand" data-i18n="heroBoardEmpty">Not scored yet — 24 questions, about 3 minutes.</p>
+      <p class="note" data-i18n="heroBoardNote">Self-assessment. Your regulator's requirements always prevail.</p>
+    </div>
+  </div>
+  <div class="taxiway" aria-hidden="true"></div>
+</div>
+
+<main class="wrap">
+  <section aria-labelledby="whoH">
+    <h2 class="sec" id="whoH" data-i18n="whoTitle">Built for the operation you actually run</h2>
+    <div class="grid3" id="whoGrid"></div>
+  </section>
+
+  <section aria-labelledby="founderH">
+    <h2 class="sec" id="founderH" data-i18n="credTitle">Who builds your kit</h2>
+    <div class="founder">
+      <div class="who">
+        <p class="role" data-i18n="founderRole">Founder &amp; consultant</p>
+        <p class="name">Majed Hafsar Jawi</p>
+        <p style="color:var(--on-tarmac-dim);margin:0" data-i18n="founderLine">Aircraft maintenance engineering, CAMO planning and airside SOP work — packaged for operators launching or formalising an airside operation.</p>
+      </div>
+      <div>
+        <ul class="creds" id="credList"></ul>
+        <p class="honest" data-i18n="credHonest"></p>
+      </div>
+    </div>
+  </section>
+
+  <section id="checker" aria-labelledby="checkerH">
+    <h2 class="sec" id="checkerH" data-i18n="checkerTitle">SOP gap checker</h2>
+    <p class="sub" data-i18n="checkerSub"></p>
+    <div class="checker-layout">
+      <div id="domains"></div>
+      <aside class="panel" aria-live="polite">
+        <h3 data-i18n="scoreLabel">Readiness score</h3>
+        <div class="big"><span id="scoreNum">—</span> <small id="scoreUnit"></small></div>
+        <div class="meter" aria-hidden="true"><i id="scoreMeter"></i></div>
+        <p class="band" id="scoreBand"></p>
+        <p class="dim" id="scoreMeta"></p>
+        <hr>
+        <h3 data-i18n="domainBreakdown">By domain</h3>
+        <div id="domainBars"></div>
+        <hr>
+        <h3 data-i18n="topFixes">Fix these first</h3>
+        <ol class="fixes" id="topFixes"></ol>
+        <div class="rec" id="recBox" hidden>
+          <b data-i18n="recommendation">Recommended next step</b>
+          <p style="margin:6px 0 0" id="recText"></p>
+        </div>
+        <a class="btn btn-accent" href="#start" data-i18n="discussScore">Discuss my score</a>
+        <button type="button" class="linkbtn" id="resetChecker" data-i18n="resetChecker">Reset answers</button>
+      </aside>
+    </div>
+  </section>
+
+  <section id="checklists" aria-labelledby="clH">
+    <h2 class="sec" id="clH" data-i18n="checklistsTitle">Run-it-tomorrow checklists</h2>
+    <p class="sub" data-i18n="checklistsSub"></p>
+    <div class="tabs" role="group" aria-label="Checklist">
+      <button type="button" id="tabFod" aria-pressed="true" data-i18n="tabFod">FOD control</button>
+      <button type="button" id="tabRestricted" aria-pressed="false" data-i18n="tabRestricted">Restricted area &amp; visual aids</button>
+    </div>
+    <div class="grid2" id="checklistGrid"></div>
+    <div class="toolbar">
+      <span class="count" id="clCount"></span>
+      <button type="button" class="btn btn-outline" id="copyChecklist" data-i18n="copyChecklist">Copy checklist</button>
+      <button type="button" class="btn btn-outline" id="resetList" data-i18n="resetList">Reset ticks</button>
+    </div>
+
+    <h2 class="sec" style="margin-top:44px" data-i18n="registerTitle">Decisions register</h2>
+    <p class="sub" data-i18n="registerSub"></p>
+    <div class="decisions" id="decisions"></div>
+  </section>
+
+  <section id="samples" aria-labelledby="samplesH">
+    <h2 class="sec" id="samplesH" data-i18n="samplesTitle">What you actually receive</h2>
+    <p class="sub" data-i18n="samplesSub"></p>
+    <div class="tabs" role="group" aria-label="Samples">
+      <button type="button" data-sample="gap" aria-pressed="true" data-i18n="tabGap">Gap report excerpt</button>
+      <button type="button" data-sample="sop" aria-pressed="false" data-i18n="tabSop">FOD SOP outline</button>
+      <button type="button" data-sample="plan" aria-pressed="false" data-i18n="tabPlan">30-60-90 launch plan</button>
+    </div>
+    <div id="sampleBody"></div>
+  </section>
+
+  <section id="training" aria-labelledby="trainingH">
+    <h2 class="sec" id="trainingH" data-i18n="trainingTitle">Training-material packs</h2>
+    <p class="sub" data-i18n="trainingSub"></p>
+    <div class="grid3" id="packGrid"></div>
+    <p class="notice" data-i18n="trainingHonesty"></p>
+  </section>
+
+  <section id="pricing" aria-labelledby="pricingH">
+    <h2 class="sec" id="pricingH" data-i18n="pricingTitle">Packages &amp; pricing</h2>
+    <p class="sub" data-i18n="pricingSub"></p>
+    <div class="grid2" id="pkgGrid"></div>
+    <div id="bundleGrid"></div>
+    <p class="notice" data-i18n="trainingHonestyShort"></p>
+  </section>
+
+  <section aria-labelledby="processH">
+    <h2 class="sec" id="processH" data-i18n="processTitle">How it works</h2>
+    <div class="steps" id="processGrid"></div>
+  </section>
+
+  <section aria-labelledby="faqH">
+    <h2 class="sec" id="faqH" data-i18n="faqTitle">Straight answers</h2>
+    <div class="faq" id="faqList"></div>
+  </section>
+
+  <section id="start" aria-labelledby="startH" style="padding-bottom:20px">
+    <h2 class="sec" id="startH" data-i18n="contactTitle">Start the conversation</h2>
+    <p class="sub" data-i18n="contactSub"></p>
+    <div class="contact">
+      <div class="card">
+        <form id="enquiryForm">
+          <div class="grid2">
+            <label><span data-i18n="fName">Your name</span><input id="fName" autocomplete="name" required></label>
+            <label><span data-i18n="fOrg">Organisation</span><input id="fOrg" autocomplete="organization" required></label>
+            <label><span data-i18n="fCountry">Country</span><input id="fCountry" autocomplete="country-name"></label>
+            <label><span data-i18n="fOperation">Operation type</span>
+              <select id="fOperation"></select></label>
+          </div>
+          <label><span data-i18n="fPackage">Package interest</span>
+            <select id="fPackage"></select></label>
+          <label><span data-i18n="fMessage">What are you launching, inheriting or being audited on?</span>
+            <textarea id="fMessage"></textarea></label>
+          <label class="check"><input type="checkbox" id="fAttach" checked><span data-i18n="fAttach">Attach my readiness score and top gaps</span></label>
+          <a class="btn btn-accent" id="mailtoBtn" href="mailto:majedja01@gmail.com" data-i18n="sendEmail">Send by email</a>
+          <p style="color:var(--dim);margin:0;font-size:.92rem" data-i18n="mailtoNote">This opens your email app addressed to majedja01@gmail.com with the details above filled in — review and send it from there. Nothing is submitted from this page.</p>
+        </form>
+      </div>
+      <div class="channels">
+        <div class="card channel">
+          <div><b data-i18n="chEmail">Email</b><span>majedja01@gmail.com</span></div>
+          <a class="btn btn-dark" href="mailto:majedja01@gmail.com?subject=Airside%20Launch%20Kit%20enquiry" data-i18n="writeEmail">Write email</a>
+        </div>
+        <div class="card channel">
+          <div><b data-i18n="altShatla">Shatla store</b><span>shatla.link/majed-on-the-ramp</span></div>
+          <a class="btn btn-outline" href="https://shatla.link/majed-on-the-ramp" target="_blank" rel="noreferrer" data-i18n="openStore">Open store</a>
+        </div>
+        <div class="card channel">
+          <div><b>Instagram</b><span dir="ltr">@majed_on_the_ramp</span></div>
+          <button type="button" class="btn btn-outline" id="copyHandle" data-i18n="copyHandle">Copy handle</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p style="color:var(--on-tarmac);font-weight:700;margin:0" data-i18n="refsTitle">Public references behind the checklists</p>
+    <ul>
+      <li><a href="https://skybrary.aero/articles/fod-control-program" target="_blank" rel="noreferrer">SKYbrary — FOD Control Program</a></li>
+      <li><a href="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=celex:32020R2148" target="_blank" rel="noreferrer">EU Regulation 2020/2148 — ADR.OPS.B.016 FOD control programme</a></li>
+      <li><a href="https://www.iata.org/ISAGO" target="_blank" rel="noreferrer">IATA — ISAGO ground operations audit programme</a></li>
+      <li><a href="https://www.tarmacview.com/glossary/visual-aids/" target="_blank" rel="noreferrer">ICAO Annex 14 visual aids — chapter overview</a></li>
+    </ul>
+    <p class="fine" data-i18n="footerNote"></p>
+    <p class="fine">Majed Hafsar Jawi · <a href="mailto:majedja01@gmail.com">majedja01@gmail.com</a> · <span dir="ltr">@majed_on_the_ramp</span></p>
+  </div>
+</footer>
+<script>
+"use strict";
+var DATA = {"DOMAINS":[{"id":"org","title":{"en":"Organisation & safety management","ar":"التنظيم وإدارة السلامة"},"reference":{"en":"ICAO Annex 19 SMS · ISAGO ORM","ar":"نظام إدارة السلامة ICAO Annex 19 · ISAGO ORM"},"questions":[{"id":"org1","text":{"en":"A named person is accountable for airside safety — and staff know who it is.","ar":"يوجد شخص مُسمّى مسؤول عن سلامة منطقة العمليات الجوية، والموظفون يعرفونه."},"fix":{"en":"Name the accountable role in writing and publish it where airside staff will see it.","ar":"سمِّ الدور المسؤول كتابةً وانشره حيث يراه موظفو منطقة العمليات."}},{"id":"org2","text":{"en":"Staff have a hazard-reporting channel they actually use, without fear of blame.","ar":"لدى الموظفين قناة للإبلاغ عن المخاطر يستخدمونها فعلياً دون خوف من اللوم."},"fix":{"en":"Open one simple reporting route, protect reporters, and feed back what changed.","ar":"افتح قناة إبلاغ واحدة بسيطة، واحمِ المُبلِّغين، وأعلن ما تغيّر بسبب تقاريرهم."}},{"id":"org3","text":{"en":"Operational changes get a documented risk assessment before they go live.","ar":"تخضع التغييرات التشغيلية لتقييم مخاطر موثّق قبل تطبيقها."},"fix":{"en":"Adopt a one-page risk-assessment form and require it for every operational change.","ar":"اعتمد نموذج تقييم مخاطر من صفحة واحدة واشترطه لكل تغيير تشغيلي."}},{"id":"org4","text":{"en":"Safety meetings happen on a schedule, with minutes and tracked actions.","ar":"تُعقد اجتماعات سلامة دورية بمحاضر وإجراءات مُتتبَّعة."},"fix":{"en":"Fix a meeting cadence, minute decisions, and review open actions every time.","ar":"ثبّت مواعيد الاجتماعات، ووثّق القرارات، وراجع الإجراءات المفتوحة في كل اجتماع."}}]},{"id":"fod","title":{"en":"FOD control","ar":"التحكم بالأجسام الغريبة FOD"},"reference":{"en":"ICAO Doc 9981 · EU ADR.OPS.B.016","ar":"ICAO Doc 9981 · EU ADR.OPS.B.016"},"questions":[{"id":"fod1","text":{"en":"Your FOD sources are identified: catering, cargo, maintenance, construction, vehicles.","ar":"مصادر الأجسام الغريبة لديك محددة: التموين، الشحن، الصيانة، الإنشاءات، المركبات."},"fix":{"en":"Walk the apron, list where debris is generated, and assign each source an owner.","ar":"تجوّل في ساحة الوقوف، وحدّد أين تتولد المخلفات، وعيّن مسؤولاً لكل مصدر."}},{"id":"fod2","text":{"en":"Prevention is in place: FOD bins at stands, secured loads, cabin waste controlled.","ar":"الوقاية مطبقة: حاويات FOD عند المواقف، أحمال مؤمّنة، ونفايات المقصورة تحت السيطرة."},"fix":{"en":"Place and maintain FOD bins at every stand; secure loose items and cabin waste.","ar":"ضع حاويات FOD عند كل موقف وصُنها؛ وأمّن الأغراض السائبة ونفايات المقصورة."}},{"id":"fod3","text":{"en":"Detection runs to a schedule: movement-area inspections, plus extra checks after weather or works.","ar":"الكشف يتم وفق جدول: تفتيش منطقة الحركة، وفحوص إضافية بعد الطقس السيئ أو الأعمال."},"fix":{"en":"Publish an inspection schedule with named inspectors and event-triggered extra checks.","ar":"انشر جدول تفتيش بمفتشين مُسمّين وفحوص إضافية عند الأحداث."}},{"id":"fod4","text":{"en":"Removal and evaluation are owned: bins emptied and analysed, trends reviewed.","ar":"الإزالة والتقييم لهما مسؤول: تُفرَّغ الحاويات وتُحلَّل محتوياتها وتُراجَع الاتجاهات."},"fix":{"en":"Assign who empties and analyses FOD bins, and review trends in the safety meeting.","ar":"عيّن من يفرّغ حاويات FOD ويحلّلها، وراجع الاتجاهات في اجتماع السلامة."}}]},{"id":"visual","title":{"en":"Visual aids & restricted areas","ar":"المساعدات البصرية والمناطق المقيدة"},"reference":{"en":"ICAO Annex 14 Vol I, Ch. 5 & 7","ar":"ICAO Annex 14 المجلد الأول، الفصلان 5 و7"},"questions":[{"id":"vis1","text":{"en":"Markings, signs and lights are inventoried, with an owner and inspection frequency.","ar":"العلامات واللافتات والأضواء مجرودة، ولها مسؤول وتكرار تفتيش محدد."},"fix":{"en":"Build a visual-aids register: every marking, sign and light, its owner and check cycle.","ar":"أنشئ سجلاً للمساعدات البصرية: كل علامة ولافتة وضوء ومسؤولها ودورة فحصها."}},{"id":"vis2","text":{"en":"Outages and illegible signs get reported fast and fixed to a target time.","ar":"يُبلَّغ عن الأعطال واللافتات غير المقروءة بسرعة وتُصلَح ضمن وقت مستهدف."},"fix":{"en":"Set a reporting route and rectification targets for lights, signs and markings.","ar":"حدّد قناة إبلاغ وأهداف إصلاح للأضواء واللافتات والعلامات."}},{"id":"vis3","text":{"en":"Restricted areas are delineated, access-controlled, and everyone knows who may enter.","ar":"المناطق المقيدة محددة ومضبوطة الدخول، والجميع يعرف من يحق له الدخول."},"fix":{"en":"Delineate restricted areas, control entry points, and brief every pass holder.","ar":"حدّد المناطق المقيدة، واضبط نقاط الدخول، وعرّف كل حامل تصريح بها."}},{"id":"vis4","text":{"en":"Vehicle and pedestrian routes are marked, and drivers understand holding positions.","ar":"مسارات المركبات والمشاة معلّمة، والسائقون يفهمون نقاط الانتظار."},"fix":{"en":"Mark service roads and walkways; train and test drivers on holding positions.","ar":"علّم طرق الخدمة وممرات المشاة؛ ودرّب السائقين واختبرهم في نقاط الانتظار."}}]},{"id":"ramp","title":{"en":"Ramp & turnaround","ar":"ساحة الوقوف وخدمة الطائرة"},"reference":{"en":"IATA IGOM ramp handling · ISAGO RMP","ar":"مناولة الساحة IATA IGOM · ISAGO RMP"},"questions":[{"id":"ramp1","text":{"en":"Stand arrival and departure checks cover FOD, clear equipment, chocks and cones.","ar":"فحوص وصول الطائرة ومغادرتها تشمل الأجسام الغريبة وخلوّ المعدات والسدادات والأقماع."},"fix":{"en":"Write stand arrival/departure checklists and make one role sign them off.","ar":"اكتب قوائم فحص وصول ومغادرة الموقف واجعل دوراً واحداً يوقّع عليها."}},{"id":"ramp2","text":{"en":"Marshalling, pushback and headset communications follow a written procedure.","ar":"الإرشاد والدفع للخلف واتصالات السماعات تتبع إجراءً مكتوباً."},"fix":{"en":"Document marshalling/pushback signals, headset phrases and stop authority.","ar":"وثّق إشارات الإرشاد والدفع وعبارات السماعات وصلاحية الإيقاف."}},{"id":"ramp3","text":{"en":"GSE parking, service-road discipline and airside speed limits are enforced.","ar":"وقوف معدات الخدمة وانضباط طرق الخدمة وحدود سرعة منطقة العمليات مطبقة فعلياً."},"fix":{"en":"Mark equipment parking, publish speed limits, and enforce them visibly.","ar":"علّم مواقف المعدات، وانشر حدود السرعة، وطبّقها بشكل واضح."}},{"id":"ramp4","text":{"en":"Aircraft damage is reported immediately, no-blame, to the operator and airline.","ar":"يُبلَّغ عن أي ضرر بالطائرة فوراً ودون لوم للمشغّل وشركة الطيران."},"fix":{"en":"Make damage reporting immediate and no-blame, with a 24/7 contact list.","ar":"اجعل الإبلاغ عن الضرر فورياً ودون لوم، مع قائمة اتصال على مدار الساعة."}}]},{"id":"training","title":{"en":"Training & competence","ar":"التدريب والكفاءة"},"reference":{"en":"IATA AHM 1110 · ISAGO TRN","ar":"IATA AHM 1110 · ISAGO TRN"},"questions":[{"id":"trn1","text":{"en":"A role-based training matrix covers airside pass, driving, FOD and ramp safety.","ar":"مصفوفة تدريب حسب الدور تغطي تصريح منطقة العمليات والقيادة وFOD وسلامة الساحة."},"fix":{"en":"Build a training matrix by role: who needs what, initial and recurrent.","ar":"ابنِ مصفوفة تدريب حسب الدور: من يحتاج ماذا، ابتدائياً ودورياً."}},{"id":"trn2","text":{"en":"Training records are tracked with expiry dates — nobody works on expired training.","ar":"سجلات التدريب مُتتبَّعة بتواريخ انتهاء — لا يعمل أحد بتدريب منتهٍ."},"fix":{"en":"Track every record with an expiry alert before it lapses.","ar":"تتبّع كل سجل مع تنبيه قبل انتهائه."}},{"id":"trn3","text":{"en":"Contractors and tenants get the same airside induction as your own staff.","ar":"يحصل المقاولون والمستأجرون على نفس تعريف منطقة العمليات كموظفيك."},"fix":{"en":"Extend induction and FOD awareness to every organisation airside.","ar":"عمّم التعريف والتوعية بـFOD على كل جهة تعمل في منطقة العمليات."}},{"id":"trn4","text":{"en":"Competence is assessed in practice, not just signed off from attendance.","ar":"تُقيَّم الكفاءة عملياً، لا بمجرد توقيع الحضور."},"fix":{"en":"Add observed practical assessments for safety-critical tasks.","ar":"أضف تقييمات عملية مُلاحَظة للمهام الحرجة للسلامة."}}]},{"id":"docs","title":{"en":"Documentation & records","ar":"الوثائق والسجلات"},"reference":{"en":"Aerodrome manual · ISAGO ORM","ar":"دليل المطار · ISAGO ORM"},"questions":[{"id":"doc1","text":{"en":"SOPs are version-controlled and staff can always reach the current version.","ar":"إجراءات التشغيل مضبوطة الإصدارات والموظفون يصلون دائماً للإصدار الحالي."},"fix":{"en":"Put SOPs under version control with one controlled source of truth.","ar":"ضع الإجراءات تحت ضبط الإصدارات بمصدر واحد معتمد."}},{"id":"doc2","text":{"en":"Decisions and approvals are registered with owners and due dates.","ar":"القرارات والاعتمادات مسجلة بمسؤولين وتواريخ استحقاق."},"fix":{"en":"Start a decisions register — the template below is a working start.","ar":"ابدأ سجل قرارات — النموذج أدناه بداية عملية."}},{"id":"doc3","text":{"en":"Inspection and incident records can be retrieved quickly for an auditor.","ar":"سجلات التفتيش والحوادث يمكن استرجاعها بسرعة عند طلب المدقق."},"fix":{"en":"File records by date and type so an auditor's request takes minutes, not days.","ar":"رتّب السجلات بالتاريخ والنوع ليستغرق طلب المدقق دقائق لا أياماً."}},{"id":"doc4","text":{"en":"When an SOP changes, the change is communicated and briefed to everyone affected.","ar":"عند تغيير إجراء، يُبلَّغ التغيير ويُشرح لكل المتأثرين به."},"fix":{"en":"Add a change-briefing step: who was told, when, and how it was confirmed.","ar":"أضف خطوة إبلاغ بالتغيير: من أُبلغ ومتى وكيف تأكد الفهم."}}]}],"FOD_CHECKLIST":[{"title":{"en":"Before first movement","ar":"قبل أول حركة"},"items":[{"id":"f1","text":{"en":"Daylight inspection of manoeuvring area and apron completed and logged","ar":"اكتمل تفتيش منطقة المناورة وساحة الوقوف نهاراً وسُجّل"}},{"id":"f2","text":{"en":"Stands checked clear of FOD before first arrival","ar":"فُحصت المواقف وخلوّها من الأجسام الغريبة قبل أول وصول"}},{"id":"f3","text":{"en":"FOD bins at stands present, secured and not overflowing","ar":"حاويات FOD عند المواقف موجودة ومثبتة وغير ممتلئة"}},{"id":"f4","text":{"en":"Sweeper / removal equipment serviceable and fuelled","ar":"معدات الكنس والإزالة صالحة ومزوّدة بالوقود"}}]},{"title":{"en":"During turnaround","ar":"أثناء خدمة الطائرة"},"items":[{"id":"f5","text":{"en":"Stand FOD walk done before arrival and after departure","ar":"تم مسح الموقف بحثاً عن FOD قبل الوصول وبعد المغادرة"}},{"id":"f6","text":{"en":"Cabin waste secured — never left loose on the apron","ar":"نفايات المقصورة مؤمّنة — لا تُترك سائبة على الساحة"}},{"id":"f7","text":{"en":"Cargo strapping and plastic sheeting contained at source","ar":"أحزمة الشحن والأغطية البلاستيكية محتواة عند المصدر"}},{"id":"f8","text":{"en":"Tools and equipment accounted for after any maintenance task","ar":"تم جرد الأدوات والمعدات بعد أي مهمة صيانة"}},{"id":"f9","text":{"en":"Any FOD found removed to a FOD bin — general waste kept separate","ar":"أي جسم غريب يُزال إلى حاوية FOD — والنفايات العامة منفصلة"}}]},{"title":{"en":"End of shift","ar":"نهاية الوردية"},"items":[{"id":"f10","text":{"en":"Apron and service roads swept / checked for debris","ar":"كُنست ساحة الوقوف وطرق الخدمة أو فُحصت من المخلفات"}},{"id":"f11","text":{"en":"FOD finds logged: what, where, likely source","ar":"سُجّلت الأجسام الموجودة: ما هي وأين والمصدر المرجح"}},{"id":"f12","text":{"en":"Construction / contractor areas checked, loads covered","ar":"فُحصت مناطق الإنشاءات والمقاولين والأحمال مغطاة"}}]},{"title":{"en":"Weekly programme","ar":"البرنامج الأسبوعي"},"items":[{"id":"f13","text":{"en":"FOD bins emptied and contents analysed by the accountable owner","ar":"فُرّغت حاويات FOD وحُلّلت محتوياتها من المسؤول المعيّن"}},{"id":"f14","text":{"en":"Trends reviewed; repeat sources given a corrective action","ar":"رُوجعت الاتجاهات؛ والمصادر المتكررة لها إجراء تصحيحي"}},{"id":"f15","text":{"en":"Awareness refreshed: notice, briefing or FOD walk with tenants","ar":"جُدّدت التوعية: إشعار أو إحاطة أو جولة FOD مع المستأجرين"}}]}],"RESTRICTED_CHECKLIST":[{"title":{"en":"Access control","ar":"ضبط الدخول"},"items":[{"id":"r1","text":{"en":"Restricted-area boundary delineated and signed at every entry point","ar":"حدود المنطقة المقيدة محددة ومعلّمة عند كل نقطة دخول"}},{"id":"r2","text":{"en":"Pass checks enforced — no pass, no entry, no exceptions logged","ar":"فحص التصاريح مطبق — بلا تصريح لا دخول، والاستثناءات مسجلة"}},{"id":"r3","text":{"en":"Escort rules for visitors and contractors briefed and followed","ar":"قواعد مرافقة الزوار والمقاولين مشروحة ومتبعة"}},{"id":"r4","text":{"en":"Perimeter fence and gates inspected; damage reported same shift","ar":"فُحص السور والبوابات؛ ويُبلَّغ عن الضرر في نفس الوردية"}}]},{"title":{"en":"Markings & signs","ar":"العلامات واللافتات"},"items":[{"id":"r5","text":{"en":"Runway markings white and legible; taxiway/stand markings yellow and legible","ar":"علامات المدرج بيضاء ومقروءة؛ وعلامات الممرات والمواقف صفراء ومقروءة"}},{"id":"r6","text":{"en":"Mandatory instruction signs (white on red) clean, correct and unobstructed","ar":"لافتات التعليمات الإلزامية (أبيض على أحمر) نظيفة وصحيحة وغير محجوبة"}},{"id":"r7","text":{"en":"Location/direction signs correct after any layout change","ar":"لافتات الموقع والاتجاه صحيحة بعد أي تغيير في المخطط"}},{"id":"r8","text":{"en":"Apron safety lines and equipment parking boxes repainted where faded","ar":"خطوط سلامة الساحة ومربعات وقوف المعدات أُعيد طلاؤها حيث بهتت"}}]},{"title":{"en":"Lights","ar":"الأضواء"},"items":[{"id":"r9","text":{"en":"Runway/taxiway/apron light outages reported with a rectification target","ar":"أعطال أضواء المدرج والممرات والساحة مُبلَّغ عنها بهدف إصلاح"}},{"id":"r10","text":{"en":"Sign illumination checked for night / low-visibility use","ar":"فُحصت إضاءة اللافتات للاستخدام الليلي وفي الرؤية المنخفضة"}},{"id":"r11","text":{"en":"Wind direction indicator serviceable and lit if night operations","ar":"مؤشر اتجاه الرياح صالح ومضاء عند العمليات الليلية"}}]},{"title":{"en":"Routes & holding positions","ar":"المسارات ونقاط الانتظار"},"items":[{"id":"r12","text":{"en":"Service roads and pedestrian walkways marked and kept clear","ar":"طرق الخدمة وممرات المشاة معلّمة وخالية"}},{"id":"r13","text":{"en":"Holding-position markings visible; drivers tested on their meaning","ar":"علامات نقاط الانتظار واضحة؛ والسائقون مختبرون في معناها"}},{"id":"r14","text":{"en":"Closed / restricted-use areas marked so they cannot be entered by mistake","ar":"المناطق المغلقة أو المقيدة الاستخدام معلّمة بحيث لا تُدخَل بالخطأ"}},{"id":"r15","text":{"en":"Visual-aids register updated: what was checked, found, fixed, by whom","ar":"حُدّث سجل المساعدات البصرية: ما فُحص ووُجد وأُصلح ومن قام به"}}]}],"SAMPLE_DECISIONS":[{"title":{"en":"Who empties and analyses FOD bins, and how often?","ar":"من يفرّغ حاويات FOD ويحلّلها، وكم مرة؟"},"owner":{"en":"Airside Ops Manager","ar":"مدير عمليات منطقة العمليات"},"status":"open"},{"title":{"en":"Which stands get FOD bins first if budget covers only half?","ar":"أي المواقف تحصل على حاويات FOD أولاً إن غطت الميزانية النصف فقط؟"},"owner":{"en":"Airport Manager","ar":"مدير المطار"},"status":"open"},{"title":{"en":"Night inspections: who, with what vehicle and lighting?","ar":"التفتيش الليلي: من يقوم به وبأي مركبة وإضاءة؟"},"owner":{"en":"Duty Manager","ar":"المدير المناوب"},"status":"blocked"},{"title":{"en":"Sign rectification target times agreed with maintenance?","ar":"هل اتُّفق مع الصيانة على أهداف زمن إصلاح اللافتات؟"},"owner":{"en":"Maintenance Lead","ar":"مسؤول الصيانة"},"status":"decided"},{"title":{"en":"Contractor induction: who delivers it before first airside entry?","ar":"تعريف المقاولين: من يقدمه قبل أول دخول لمنطقة العمليات؟"},"owner":{"en":"Safety Manager","ar":"مدير السلامة"},"status":"open"}],"SAMPLE_GAP_ROWS":[{"finding":{"en":"FOD bins exist at 3 of 8 stands; no owner for emptying or analysis.","ar":"حاويات FOD موجودة عند 3 من 8 مواقف؛ ولا مسؤول عن التفريغ أو التحليل."},"severity":{"en":"High","ar":"عالية"},"recommendation":{"en":"Bins at all stands within 30 days; named owner; weekly trend review.","ar":"حاويات عند كل المواقف خلال 30 يوماً؛ مسؤول مُسمّى؛ مراجعة أسبوعية للاتجاهات."}},{"finding":{"en":"Movement-area inspections happen, but are not scheduled or logged.","ar":"تفتيش منطقة الحركة يحدث، لكنه غير مجدول ولا مسجل."},"severity":{"en":"High","ar":"عالية"},"recommendation":{"en":"Published schedule, named inspectors, one-page log an auditor can sample.","ar":"جدول منشور ومفتشون مُسمّون وسجل من صفحة واحدة يستطيع المدقق فحصه."}},{"finding":{"en":"Two mandatory signs faded; no rectification target with maintenance.","ar":"لافتتان إلزاميتان باهتتان؛ ولا هدف إصلاح متفق عليه مع الصيانة."},"severity":{"en":"Medium","ar":"متوسطة"},"recommendation":{"en":"Visual-aids register + agreed fix times by criticality.","ar":"سجل مساعدات بصرية + أزمنة إصلاح متفق عليها حسب الأهمية."}},{"finding":{"en":"SOPs held in three folders; staff unsure which version is current.","ar":"الإجراءات في ثلاثة مجلدات؛ والموظفون غير متأكدين من الإصدار الحالي."},"severity":{"en":"Medium","ar":"متوسطة"},"recommendation":{"en":"Single controlled source, version table, change-briefing step.","ar":"مصدر واحد معتمد وجدول إصدارات وخطوة إبلاغ بالتغيير."}}],"SAMPLE_PLAN":[{"phase":{"en":"Days 1–30 · Stop the bleeding","ar":"الأيام 1–30 · إيقاف النزيف"},"items":[{"en":"Name accountable owners: safety, FOD, visual aids","ar":"تسمية المسؤولين: السلامة وFOD والمساعدات البصرية"},{"en":"FOD bins at every stand; inspection schedule live","ar":"حاويات FOD عند كل موقف؛ وجدول التفتيش يعمل"},{"en":"Decisions register opened; top 10 decisions dated","ar":"فتح سجل القرارات؛ وتأريخ أهم 10 قرارات"}]},{"phase":{"en":"Days 31–60 · Write it down","ar":"الأيام 31–60 · التوثيق"},"items":[{"en":"FOD + visual-aids SOPs adapted to your layout and regulator","ar":"تكييف إجراءات FOD والمساعدات البصرية مع مخططك وجهتك التنظيمية"},{"en":"Training matrix + records with expiry tracking","ar":"مصفوفة تدريب وسجلات بتتبع الانتهاء"},{"en":"Visual-aids register; rectification targets agreed","ar":"سجل المساعدات البصرية؛ وأهداف إصلاح متفق عليها"}]},{"phase":{"en":"Days 61–90 · Prove it","ar":"الأيام 61–90 · الإثبات"},"items":[{"en":"Mock audit against the gap report; close high findings","ar":"تدقيق تجريبي مقابل تقرير الفجوات؛ وإغلاق النتائج العالية"},{"en":"Records sampled the way an auditor would sample them","ar":"فحص السجلات كما يفحصها المدقق"},{"en":"Safety meeting reviews trends; actions tracked to closure","ar":"اجتماع السلامة يراجع الاتجاهات؛ والإجراءات تُتتبع حتى الإغلاق"}]}],"SAMPLE_SOP_OUTLINE":[{"en":"1 · Purpose, scope and who this SOP binds (incl. tenants & contractors)","ar":"1 · الغرض والنطاق ومن يلزمه هذا الإجراء (شاملاً المستأجرين والمقاولين)"},{"en":"2 · References — regulator requirements and ICAO guidance you work to","ar":"2 · المراجع — متطلبات الجهة التنظيمية وإرشادات ICAO المعتمدة"},{"en":"3 · Roles: accountable owner, inspectors, every airside pass holder","ar":"3 · الأدوار: المسؤول المعيّن والمفتشون وكل حامل تصريح"},{"en":"4 · FOD sources at this aerodrome and prevention at each source","ar":"4 · مصادر FOD في هذا المطار والوقاية عند كل مصدر"},{"en":"5 · Detection: inspection schedule, areas, event-triggered checks","ar":"5 · الكشف: جدول التفتيش والمناطق والفحوص عند الأحداث"},{"en":"6 · Removal: bins, sweeping, containment and disposal routes","ar":"6 · الإزالة: الحاويات والكنس والاحتواء ومسارات التخلص"},{"en":"7 · Evaluation: logging, bin analysis, trends, corrective actions","ar":"7 · التقييم: التسجيل وتحليل الحاويات والاتجاهات والإجراءات التصحيحية"},{"en":"8 · Training and awareness — initial, recurrent, contractors","ar":"8 · التدريب والتوعية — ابتدائي ودوري وللمقاولين"},{"en":"Appendices: stand checklist · inspection log · FOD find form","ar":"الملاحق: قائمة فحص الموقف · سجل التفتيش · نموذج العثور على FOD"}],"TRAINING_PACKS":[{"id":"aviation_basics_pack","name":{"en":"Aviation Basics Induction Pack","ar":"حزمة تعريف أساسيات الطيران"},"tagline":{"en":"Draft foundation materials that give every new joiner the language of aviation — codes, terminology, routing and how airlines work together — before role-specific training starts.","ar":"مواد تأسيسية مسودة تمنح كل موظف جديد لغة الطيران — الرموز والمصطلحات والتوجيه وكيف تعمل شركات الطيران معاً — قبل بدء التدريب الخاص بالدور."},"standalonePrice":"$699","addonPrice":"+$499","deliverables":[{"en":"Editable draft slide pack covering every module below","ar":"حزمة شرائح مسودة قابلة للتحرير تغطي كل الوحدات أدناه"},{"en":"Facilitator notes: talking points, examples and discussion prompts per module","ar":"ملاحظات للميسّر: نقاط حديث وأمثلة وأسئلة نقاش لكل وحدة"},{"en":"Attendance register template (internal record of who attended)","ar":"نموذج سجل حضور (سجل داخلي بمن حضر)"},{"en":"Knowledge-check quiz with answer key","ar":"اختبار تحقق من المعرفة مع مفتاح إجابات"}],"modules":[{"title":{"en":"1 · Aviation fundamentals","ar":"1 · أساسيات الطيران"},"topics":[{"en":"Core definitions every new joiner needs on day one","ar":"التعريفات الأساسية التي يحتاجها كل موظف جديد من اليوم الأول"},{"en":"Who regulates what: the roles of ICAO, IATA and national authorities","ar":"من ينظّم ماذا: أدوار ICAO وIATA والجهات الوطنية"},{"en":"Phonetic alphabet, day and month codes, UTC and time zones","ar":"الأبجدية الصوتية ورموز الأيام والشهور والتوقيت العالمي UTC والمناطق الزمنية"}]},{"title":{"en":"2 · Codes, aircraft types & terminology","ar":"2 · الرموز وأنواع الطائرات والمصطلحات"},"topics":[{"en":"Airport and airline terminology in plain language","ar":"مصطلحات المطارات وشركات الطيران بلغة بسيطة"},{"en":"IATA and ICAO codes for countries, cities, airports and airlines","ar":"رموز IATA وICAO للدول والمدن والمطارات وشركات الطيران"},{"en":"Aircraft types and the common abbreviations used every day","ar":"أنواع الطائرات والاختصارات الشائعة المستخدمة يومياً"}]},{"title":{"en":"3 · Geography, routing & operational roles","ar":"3 · الجغرافيا والتوجيه والأدوار التشغيلية"},"topics":[{"en":"Traffic conference areas and global routing indicators","ar":"مناطق مؤتمرات الحركة ومؤشرات التوجيه العالمية"},{"en":"Domestic vs international; route, sector, leg and segment","ar":"الداخلي مقابل الدولي؛ والمسار والقطاع والمرحلة والجزء"},{"en":"Airline vs ground-handler roles: who does what on the day","ar":"أدوار شركة الطيران مقابل شركة الخدمات الأرضية: من يفعل ماذا في يوم التشغيل"}]},{"title":{"en":"4 · Partnerships, interline messaging & irregular operations","ar":"4 · الشراكات ورسائل ما بين الشركات والعمليات غير المنتظمة"},"topics":[{"en":"Interline reservation messaging concepts, message types and the PNR","ar":"مفاهيم رسائل الحجز ما بين الشركات وأنواع الرسائل وسجل الحجز PNR"},{"en":"Action and status codes, and SSR codes for special service requests","ar":"رموز الإجراء والحالة ورموز SSR لطلبات الخدمة الخاصة"},{"en":"Irregular operations (IRROPS), alliances and codeshares","ar":"العمليات غير المنتظمة IRROPS والتحالفات والمشاركة بالرمز"}]}]},{"id":"induction_pack","name":{"en":"Airside Safety Induction Pack","ar":"حزمة تعريف سلامة منطقة العمليات"},"tagline":{"en":"Draft induction materials for every new airside pass holder — your trainer adapts them to your airfield and delivers them.","ar":"مواد تعريف مسودة لكل حامل تصريح جديد لمنطقة العمليات — يكيّفها مدربك مع مطارك ويقدمها."},"standalonePrice":"$799","addonPrice":"+$599","deliverables":[{"en":"Editable draft slide pack covering every module below","ar":"حزمة شرائح مسودة قابلة للتحرير تغطي كل الوحدات أدناه"},{"en":"Facilitator notes: talking points, examples and discussion prompts per module","ar":"ملاحظات للميسّر: نقاط حديث وأمثلة وأسئلة نقاش لكل وحدة"},{"en":"Attendance register template (internal record of who attended)","ar":"نموذج سجل حضور (سجل داخلي بمن حضر)"},{"en":"Knowledge-check quiz with answer key","ar":"اختبار تحقق من المعرفة مع مفتاح إجابات"},{"en":"Localisation checklist: layout, signs, assembly points and contacts to insert","ar":"قائمة تكييف محلي: المخطط واللافتات ونقاط التجمع وجهات الاتصال لإدراجها"}],"modules":[{"title":{"en":"1 · The airside environment & general rules","ar":"1 · بيئة منطقة العمليات والقواعد العامة"},"topics":[{"en":"What airside is, who works there, and why it is controlled","ar":"ما منطقة العمليات ومن يعمل فيها ولماذا هي مضبوطة"},{"en":"Pass discipline, escort rules and the general do / don't list","ar":"انضباط التصاريح وقواعد المرافقة وقائمة المسموح والممنوع العامة"}]},{"title":{"en":"2 · Ramp markings & signage","ar":"2 · علامات ولافتات الساحة"},"topics":[{"en":"Stand lines, equipment parking boxes, service roads and walkways","ar":"خطوط المواقف ومربعات وقوف المعدات وطرق الخدمة والممرات"},{"en":"Mandatory, location and direction signs — what each colour means","ar":"لافتات الإلزام والموقع والاتجاه — معنى كل لون"}]},{"title":{"en":"3 · Restricted areas & access","ar":"3 · المناطق المقيدة والدخول"},"topics":[{"en":"Boundaries, entry points and who may enter where","ar":"الحدود ونقاط الدخول ومن يحق له الدخول أين"},{"en":"Perimeter integrity: challenge, report, never prop a gate","ar":"سلامة السور: الاستفسار والإبلاغ وعدم ترك بوابة مفتوحة أبداً"}]},{"title":{"en":"4 · Movement hazards — vehicles, pedestrians, aircraft","ar":"4 · مخاطر الحركة — المركبات والمشاة والطائرات"},"topics":[{"en":"Right of way, speed limits, holding positions and blind spots","ar":"أولوية المرور وحدود السرعة ونقاط الانتظار والنقاط العمياء"},{"en":"Approaching an aircraft: when, from where, and when never","ar":"الاقتراب من الطائرة: متى ومن أين ومتى لا تقترب أبداً"}]},{"title":{"en":"5 · Jet blast, ingestion & rotating parts","ar":"5 · عادم المحركات والشفط والأجزاء الدوارة"},"topics":[{"en":"Danger areas in front of and behind running engines","ar":"مناطق الخطر أمام المحركات العاملة وخلفها"},{"en":"Loose items, hats and paperwork near intakes and propellers","ar":"الأغراض السائبة والقبعات والأوراق قرب مداخل الهواء والمراوح"}]},{"title":{"en":"6 · Ground support equipment (GSE)","ar":"6 · معدات الدعم الأرضي"},"topics":[{"en":"Parking, chocks and cones, and keeping the stand clear","ar":"الوقوف والسدادات والأقماع وإبقاء الموقف خالياً"},{"en":"Equipment defects and aircraft damage: stop and report","ar":"عيوب المعدات وضرر الطائرة: توقف وأبلغ"}]},{"title":{"en":"7 · Runway incursion awareness","ar":"7 · التوعية باقتحام المدرج"},"topics":[{"en":"Why incursions kill: speed, size and no second chances","ar":"لماذا اقتحام المدرج قاتل: السرعة والحجم وغياب فرصة ثانية"},{"en":"Holding-position markings and the stop-and-ask rule","ar":"علامات نقاط الانتظار وقاعدة التوقف والسؤال"}]},{"title":{"en":"8 · Weather & night operations","ar":"8 · الطقس والعمليات الليلية"},"topics":[{"en":"Low visibility, lightning, strong wind and slippery surfaces","ar":"الرؤية المنخفضة والبرق والرياح القوية والأسطح الزلقة"},{"en":"Lighting, reflective clothing and being seen at night","ar":"الإضاءة والملابس العاكسة والظهور ليلاً"}]},{"title":{"en":"9 · Fuel, spills & fire","ar":"9 · الوقود والانسكابات والحريق"},"topics":[{"en":"The fuelling safety zone and ignition sources","ar":"منطقة أمان التزود بالوقود ومصادر الاشتعال"},{"en":"Spill response, extinguisher locations and hot brakes","ar":"الاستجابة للانسكاب ومواقع الطفايات والمكابح الساخنة"}]},{"title":{"en":"10 · Working at height, slips & trips, noise","ar":"10 · العمل على ارتفاع والانزلاق والتعثر والضوضاء"},"topics":[{"en":"Ladders, stands and belt loaders: three points of contact","ar":"السلالم والمنصات ورافعات الأحزمة: ثلاث نقاط تماس"},{"en":"Housekeeping, trailing cables and hearing protection zones","ar":"النظام والكابلات الممتدة ومناطق حماية السمع"}]},{"title":{"en":"11 · Seeing risk — hazard awareness","ar":"11 · رؤية المخاطر — الوعي بالخطر"},"topics":[{"en":"Spotting the hazard before it becomes the incident","ar":"رصد الخطر قبل أن يصبح حادثاً"},{"en":"Stop-work authority: anyone can halt an unsafe task","ar":"صلاحية إيقاف العمل: أي شخص يستطيع إيقاف مهمة غير آمنة"}]},{"title":{"en":"12 · The FOD programme — everyone's job","ar":"12 · برنامج FOD — مهمة الجميع"},"topics":[{"en":"Sources, prevention, detection, removal and evaluation","ar":"المصادر والوقاية والكشف والإزالة والتقييم"},{"en":"Pick it up, bin it, log it: the stand FOD walk","ar":"التقطه وضعه في الحاوية وسجّله: جولة FOD في الموقف"}]},{"title":{"en":"13 · PPE — what, when and why","ar":"13 · معدات الحماية الشخصية — ماذا ومتى ولماذا"},"topics":[{"en":"Hi-vis, hearing protection, safety footwear and gloves","ar":"السترة العاكسة وحماية السمع وحذاء السلامة والقفازات"},{"en":"Fitting, care and replacing damaged PPE","ar":"المقاس والعناية واستبدال المعدات التالفة"}]},{"title":{"en":"14 · Emergencies","ar":"14 · الطوارئ"},"topics":[{"en":"Alarms, evacuation routes and assembly points","ar":"الإنذارات ومسارات الإخلاء ونقاط التجمع"},{"en":"Your role when an aircraft emergency is declared","ar":"دورك عند إعلان حالة طوارئ طائرة"}]},{"title":{"en":"15 · Incident reporting & safety culture","ar":"15 · الإبلاغ عن الحوادث وثقافة السلامة"},"topics":[{"en":"Report everything: damage, near misses, hazards","ar":"أبلغ عن كل شيء: الضرر والحوادث الوشيكة والمخاطر"},{"en":"No-blame reporting and what happens after you report","ar":"الإبلاغ دون لوم وما يحدث بعد إبلاغك"}]}]},{"id":"sms_pack","name":{"en":"SMS Basics Workshop Pack","ar":"حزمة ورشة أساسيات نظام إدارة السلامة SMS"},"tagline":{"en":"Draft workshop materials that take your managers and supervisors from “SMS is paperwork” to a working safety system — delivered and approved by your own safety manager.","ar":"مواد ورشة مسودة تنقل مديريك ومشرفيك من «SMS أوراق» إلى نظام سلامة عامل — يقدمها ويعتمدها مدير السلامة لديك."},"standalonePrice":"$999","addonPrice":"+$799","deliverables":[{"en":"Editable draft workshop slide pack covering every module below","ar":"حزمة شرائح ورشة مسودة قابلة للتحرير تغطي كل الوحدات أدناه"},{"en":"Facilitator guide with exercise briefs, timings and debrief points","ar":"دليل ميسّر بمهام التمارين والأوقات ونقاط النقاش الختامي"},{"en":"Hazard report form template (mandatory & voluntary routes)","ar":"نموذج تقرير خطر (مسارا الإبلاغ الإلزامي والطوعي)"},{"en":"Risk register template linked to the matrix exercise","ar":"نموذج سجل مخاطر مرتبط بتمرين المصفوفة"},{"en":"Risk-matrix exercise worksheets with worked examples","ar":"أوراق تمرين مصفوفة المخاطر مع أمثلة محلولة"},{"en":"Knowledge-check quiz with answer key + attendance template","ar":"اختبار تحقق من المعرفة مع مفتاح إجابات + نموذج حضور"}],"modules":[{"title":{"en":"1 · SMS foundations","ar":"1 · أسس نظام إدارة السلامة"},"topics":[{"en":"Safety policy, the accountable manager and the four SMS components","ar":"سياسة السلامة والمدير المسؤول ومكونات SMS الأربعة"},{"en":"Why SMS exists: managing risk before it manages you","ar":"لماذا وُجد SMS: إدارة المخاطر قبل أن تديرك"}]},{"title":{"en":"2 · Safety culture","ar":"2 · ثقافة السلامة"},"topics":[{"en":"Just culture: where honest error ends and recklessness begins","ar":"الثقافة العادلة: أين ينتهي الخطأ الصادق ويبدأ التهور"},{"en":"Leadership, trust and two-way safety communication","ar":"القيادة والثقة والتواصل الثنائي في السلامة"}]},{"title":{"en":"3 · Reactive, proactive & predictive","ar":"3 · التفاعلي والاستباقي والتنبؤي"},"topics":[{"en":"Three ways of learning: after events, before events, from trends","ar":"ثلاث طرق للتعلم: بعد الأحداث وقبلها ومن الاتجاهات"},{"en":"Matching each technique to your operation's maturity","ar":"مواءمة كل تقنية مع نضج عمليتك"}]},{"title":{"en":"4 · Reporting that actually works","ar":"4 · إبلاغ يعمل فعلياً"},"topics":[{"en":"Mandatory vs voluntary reporting — what goes where","ar":"الإبلاغ الإلزامي مقابل الطوعي — ما الذي يذهب أين"},{"en":"Non-punitive principles, confidentiality and closing the feedback loop","ar":"مبادئ عدم العقاب والسرية وإغلاق حلقة التغذية الراجعة"}]},{"title":{"en":"5 · Hazard identification","ar":"5 · تحديد المخاطر"},"topics":[{"en":"Where hazards hide: reports, inspections, audits, change","ar":"أين تختبئ المخاطر: التقارير والتفتيش والتدقيق والتغيير"},{"en":"Workshop exercise: spot the hazards in a ramp scenario","ar":"تمرين ورشة: ارصد المخاطر في سيناريو ساحة"}]},{"title":{"en":"6 · Risk assessment & the risk matrix","ar":"6 · تقييم المخاطر ومصفوفة المخاطر"},"topics":[{"en":"Likelihood, severity and tolerability — scoring without guesswork","ar":"الاحتمالية والخطورة والقبول — تقييم دون تخمين"},{"en":"Exercise: score real hazards, choose controls, re-score the residual risk","ar":"تمرين: قيّم مخاطر حقيقية واختر الضوابط وأعد تقييم الخطر المتبقي"}]},{"title":{"en":"7 · Safety assurance","ar":"7 · ضمان السلامة"},"topics":[{"en":"Audits, inspections and management of change","ar":"التدقيق والتفتيش وإدارة التغيير"},{"en":"Corrective actions that stay corrected","ar":"إجراءات تصحيحية تبقى مصححة"}]},{"title":{"en":"8 · Safety performance indicators (SPIs)","ar":"8 · مؤشرات أداء السلامة SPIs"},"topics":[{"en":"Choosing measures that mean something for a small operation","ar":"اختيار مقاييس ذات معنى لعملية صغيرة"},{"en":"Targets, alert levels and a one-page safety dashboard","ar":"الأهداف ومستويات التنبيه ولوحة سلامة من صفحة واحدة"}]},{"title":{"en":"9 · The emergency response plan (ERP) interface","ar":"9 · واجهة خطة الاستجابة للطوارئ ERP"},"topics":[{"en":"How SMS and the ERP connect before, during and after an event","ar":"كيف يتصل SMS بخطة الطوارئ قبل الحدث وأثناءه وبعده"},{"en":"Exercises and post-incident learning into the SMS","ar":"التمارين والتعلم بعد الحادث داخل SMS"}]},{"title":{"en":"10 · Running your SMS day to day","ar":"10 · تشغيل SMS يوماً بيوم"},"topics":[{"en":"Safety committee, roles, documentation and records","ar":"لجنة السلامة والأدوار والتوثيق والسجلات"},{"en":"Your first 90 days: from workshop to working system","ar":"أول 90 يوماً: من الورشة إلى نظام عامل"}]}]}]};
+
+var UI = {
+en:{
+ brand:"Airside Launch Kit", navChecker:"Gap checker", navChecklists:"Checklists", navSamples:"Samples",
+ navTraining:"Training packs", navPricing:"Pricing", navContact:"Start",
+ heroKicker:"For small & new airport operators and ground handlers",
+ heroTitle:"Your first airline audit shouldn't be the first time you see your gaps.",
+ heroSub:"Airside Launch Kit turns scattered SOPs into an audit-ready operation: a readiness score in minutes, FOD and restricted-area checklists your team can run tomorrow, and a decisions register that stops launch questions dying in chat threads.",
+ heroCta:"Run the free gap checker", heroCta2:"See packages & pricing", heroBoard:"Airside readiness",
+ heroBoardEmpty:"Not scored yet — 24 questions, about 3 minutes.",
+ heroBoardNote:"Self-assessment. Your regulator's requirements always prevail.",
+ whoTitle:"Built for the operation you actually run",
+ credTitle:"Who builds your kit", founderRole:"Founder & consultant",
+ founderLine:"Aircraft maintenance engineering, CAMO planning and airside SOP work — packaged for operators launching or formalising an airside operation.",
+ credHonest:"Straight about scope: independent consultant, not affiliated with or approved by any airport operator, airline or regulator. This is gap-finding and drafting work — your manager reviews and approves, it does not certify your operation, and no operator-confidential material is used or shared.",
+ checkerTitle:"SOP gap checker",
+ checkerSub:"Answer honestly — “partial” is where most small operations live. Your score, domain breakdown and top fixes update as you go. Answers stay in this page; nothing is sent anywhere.",
+ ansInPlace:"In place", ansPartial:"Partial", ansMissing:"Missing", ansNa:"N/A",
+ answered:"answered", scoreLabel:"Readiness score",
+ provisional:"Provisional — answer all 24 for a firm score.",
+ bandCritical:"Critical gaps — an auditor would find these in the first hour.",
+ bandDeveloping:"Developing — the bones exist, the evidence doesn't yet.",
+ bandNearly:"Nearly audit-ready — close the remaining gaps and prove it with records.",
+ bandStrong:"Strong — keep the evidence trail as tight as the operation.",
+ domainBreakdown:"By domain", topFixes:"Fix these first",
+ topFixesEmpty:"Answer the questions and your highest-impact fixes will appear here.",
+ noGaps:"No gaps flagged in what you've answered. Keep the records to prove it.",
+ recommendation:"Recommended next step",
+ recKit:"The full Launch Kit: your SOPs adapted, checklists installed, decisions registered, mock audit at day 90.",
+ recAudit:"Start with the $499 SOP Audit: a written gap report on your actual documents, then decide.",
+ recStrong:"A $499 SOP Audit as an independent second pair of eyes before your regulator or airline arrives.",
+ discussScore:"Discuss my score", resetChecker:"Reset answers",
+ checklistsTitle:"Run-it-tomorrow checklists",
+ checklistsSub:"Generic, field-ready starting points based on public ICAO/IATA guidance. Tick items off, copy the list to your team, adapt it to your layout and regulator.",
+ tabFod:"FOD control", tabRestricted:"Restricted area & visual aids",
+ copyChecklist:"Copy checklist", copied:"Copied ✓", resetList:"Reset ticks", done:"done",
+ registerTitle:"Decisions register",
+ registerSub:"Every launch dies on unanswered questions: who owns this, by when, decided or blocked? These sample rows show the format your Launch Kit register starts with — your open questions, owners and due dates, run to closure.",
+ sampleBadge:"Sample", statusOpen:"Open", statusDecided:"Decided", statusBlocked:"Blocked", ownerLabel:"Owner",
+ samplesTitle:"What you actually receive",
+ samplesSub:"Illustrative excerpts — generic content, shown so you can judge the standard of the work before you pay for it.",
+ tabGap:"Gap report excerpt", tabSop:"FOD SOP outline", tabPlan:"30-60-90 launch plan",
+ colFinding:"Finding", colSeverity:"Severity", colRecommendation:"Recommendation",
+ trainingTitle:"Training-material packs",
+ trainingSub:"Three draft material packs built on generic public ICAO/IATA themes — ready for your qualified trainer or safety manager to adapt to your operation, deliver and approve.",
+ trainingHonesty:"Draft training materials only — not an accredited course, no certificates issued, and not regulatory approval. Your qualified trainer or safety manager adapts, delivers and approves the material; your local regulation always prevails.",
+ trainingHonestyShort:"Draft materials only — not accredited, no certificates, not regulatory approval. Your qualified trainer / safety manager adapts and approves; local regulation prevails.",
+ standaloneLabel:"standalone", addonLabel:"added to the Launch Kit",
+ deliverablesLabel:"What you receive", modulesLabel:"Module outline", modulesWord:"modules",
+ pricingTitle:"Packages & pricing",
+ pricingSub:"Fixed prices, written scope before work starts. No payment is taken on this page — terms are agreed in writing first.",
+ perEngagement:"per engagement", mostChosen:"Complete package", choosePackage:"Start with this package",
+ bundleCta:"Start with this bundle", allInBadge:"Everything included", separately:"Bought separately",
+ processTitle:"How it works", faqTitle:"Straight answers",
+ contactTitle:"Start the conversation",
+ contactSub:"Tell me about your operation. You'll get a reply with honest fit, scope and next steps — not a sales script. Attach your readiness score if you ran the checker.",
+ fName:"Your name", fOrg:"Organisation", fCountry:"Country", fOperation:"Operation type",
+ fPackage:"Package interest", fMessage:"What are you launching, inheriting or being audited on?",
+ fAttach:"Attach my readiness score and top gaps", sendEmail:"Send by email",
+ mailtoNote:"This opens your email app addressed to majedja01@gmail.com with the details above filled in — review and send it from there. Nothing is submitted from this page.",
+ chEmail:"Email", writeEmail:"Write email", altShatla:"Shatla store", openStore:"Open store", copyHandle:"Copy handle",
+ refsTitle:"Public references behind the checklists",
+ footerNote:"Generic guidance only, based on the public sources above. Your national regulator's requirements and your aerodrome manual prevail over anything on this page. Nothing here is approved by or affiliated with any airport operator, airline, ICAO or IATA."
+},
+ar:{
+ brand:"حقيبة إطلاق منطقة العمليات", navChecker:"فاحص الفجوات", navChecklists:"قوائم الفحص", navSamples:"نماذج",
+ navTraining:"حزم التدريب", navPricing:"الأسعار", navContact:"ابدأ",
+ heroKicker:"لمشغّلي المطارات الصغار والجدد وشركات الخدمات الأرضية",
+ heroTitle:"أول تدقيق من شركة طيران لا يجب أن يكون أول مرة ترى فيها فجواتك.",
+ heroSub:"حقيبة إطلاق منطقة العمليات تحوّل إجراءات متفرقة إلى عملية جاهزة للتدقيق: درجة جاهزية خلال دقائق، وقوائم فحص للأجسام الغريبة والمناطق المقيدة يستطيع فريقك تشغيلها غداً، وسجل قرارات يمنع أسئلة الإطلاق من الموت في محادثات متفرقة.",
+ heroCta:"شغّل فاحص الفجوات مجاناً", heroCta2:"اطّلع على الباقات والأسعار", heroBoard:"جاهزية منطقة العمليات",
+ heroBoardEmpty:"لم تُحسب بعد — 24 سؤالاً، نحو 3 دقائق.",
+ heroBoardNote:"تقييم ذاتي. متطلبات جهتك التنظيمية هي المرجع دائماً.",
+ whoTitle:"مصمم للعملية التي تديرها فعلياً",
+ credTitle:"من يبني حقيبتك", founderRole:"المؤسس والمستشار",
+ founderLine:"هندسة صيانة الطائرات وتخطيط CAMO وعمل إجراءات منطقة العمليات — مُجمّعة لمشغّلين يطلقون عملية منطقة عمليات أو ينظّمونها.",
+ credHonest:"بصراحة عن النطاق: مستشار مستقل، غير تابع أو معتمد من أي مشغّل مطار أو شركة طيران أو جهة تنظيمية. هذا عمل كشف فجوات وصياغة — مديرك يراجع ويعتمد، ولا يعتمد عمليتك رسمياً، ولا تُستخدم أو تُشارك أي مواد سرية لأي مشغّل.",
+ checkerTitle:"فاحص فجوات الإجراءات",
+ checkerSub:"أجب بصدق — «جزئي» هو حيث تعيش معظم العمليات الصغيرة. درجتك وتفصيل المجالات وأهم الإصلاحات تتحدث أثناء الإجابة. إجاباتك تبقى في هذه الصفحة؛ ولا يُرسل شيء لأي مكان.",
+ ansInPlace:"موجود", ansPartial:"جزئي", ansMissing:"مفقود", ansNa:"لا ينطبق",
+ answered:"تمت إجابته", scoreLabel:"درجة الجاهزية",
+ provisional:"مؤقتة — أجب عن الـ24 كلها لدرجة ثابتة.",
+ bandCritical:"فجوات حرجة — سيجدها المدقق في الساعة الأولى.",
+ bandDeveloping:"قيد التطور — الهيكل موجود، والأدلة لم تكتمل بعد.",
+ bandNearly:"قريب من جاهزية التدقيق — أغلق الفجوات المتبقية وأثبتها بالسجلات.",
+ bandStrong:"قوي — حافظ على مسار الأدلة بصرامة العملية نفسها.",
+ domainBreakdown:"حسب المجال", topFixes:"أصلح هذه أولاً",
+ topFixesEmpty:"أجب عن الأسئلة وستظهر هنا الإصلاحات الأعلى أثراً.",
+ noGaps:"لا فجوات فيما أجبت عنه. حافظ على السجلات لإثبات ذلك.",
+ recommendation:"الخطوة التالية الموصى بها",
+ recKit:"حقيبة الإطلاق الكاملة: تكييف إجراءاتك وتركيب قوائم الفحص وتسجيل القرارات وتدقيق تجريبي في اليوم 90.",
+ recAudit:"ابدأ بتدقيق الإجراءات بـ499 دولاراً: تقرير فجوات مكتوب عن وثائقك الفعلية، ثم قرّر.",
+ recStrong:"تدقيق إجراءات بـ499 دولاراً كعين ثانية مستقلة قبل وصول الجهة التنظيمية أو شركة الطيران.",
+ discussScore:"ناقش درجتي", resetChecker:"تصفير الإجابات",
+ checklistsTitle:"قوائم فحص جاهزة للتشغيل غداً",
+ checklistsSub:"نقاط انطلاق عامة جاهزة للميدان مبنية على إرشادات ICAO/IATA العامة. ضع علامة على البنود وانسخ القائمة لفريقك وكيّفها مع مخططك وجهتك التنظيمية.",
+ tabFod:"التحكم بـFOD", tabRestricted:"المناطق المقيدة والمساعدات البصرية",
+ copyChecklist:"نسخ القائمة", copied:"تم النسخ ✓", resetList:"تصفير العلامات", done:"اكتمل",
+ registerTitle:"سجل القرارات",
+ registerSub:"كل إطلاق يموت على أسئلة بلا جواب: من المسؤول ومتى، وهل تقرّر أم متعثر؟ هذه الصفوف النموذجية تُظهر الصيغة التي يبدأ بها سجل حقيبتك — أسئلتك المفتوحة ومسؤولوها وتواريخها، تُدار حتى الإغلاق.",
+ sampleBadge:"نموذج", statusOpen:"مفتوح", statusDecided:"تقرّر", statusBlocked:"متعثر", ownerLabel:"المسؤول",
+ samplesTitle:"ما الذي تستلمه فعلياً",
+ samplesSub:"مقتطفات توضيحية — محتوى عام، معروض لتحكم على مستوى العمل قبل أن تدفع مقابله.",
+ tabGap:"مقتطف تقرير الفجوات", tabSop:"مخطط إجراء FOD", tabPlan:"خطة إطلاق 30-60-90",
+ colFinding:"النتيجة", colSeverity:"الخطورة", colRecommendation:"التوصية",
+ trainingTitle:"حزم مواد التدريب",
+ trainingSub:"ثلاث حزم مواد مسودة مبنية على مواضيع عامة من إرشادات ICAO/IATA المنشورة — جاهزة ليكيّفها مدربك المؤهل أو مدير السلامة لديك مع عمليتك ويقدمها ويعتمدها.",
+ trainingHonesty:"مواد تدريب مسودة فقط — ليست دورة معتمدة، ولا تُصدر شهادات، وليست اعتماداً تنظيمياً. مدربك المؤهل أو مدير السلامة لديك يكيّف المواد ويقدمها ويعتمدها؛ ومتطلبات جهتك التنظيمية المحلية هي المرجع دائماً.",
+ trainingHonestyShort:"مواد مسودة فقط — غير معتمدة، بلا شهادات، وليست اعتماداً تنظيمياً. مدربك المؤهل / مدير السلامة يكيّف ويعتمد؛ والتنظيم المحلي هو المرجع.",
+ standaloneLabel:"منفردة", addonLabel:"عند إضافتها إلى حقيبة الإطلاق",
+ deliverablesLabel:"ما الذي تستلمه", modulesLabel:"مخطط الوحدات", modulesWord:"وحدات",
+ pricingTitle:"الباقات والأسعار",
+ pricingSub:"أسعار ثابتة ونطاق مكتوب قبل بدء العمل. لا يُؤخذ أي دفع في هذه الصفحة — تُتفق الشروط كتابةً أولاً.",
+ perEngagement:"لكل تعاقد", mostChosen:"الباقة الكاملة", choosePackage:"ابدأ بهذه الباقة",
+ bundleCta:"ابدأ بهذه الحزمة", allInBadge:"كل شيء مشمول", separately:"سعرها منفصلة",
+ processTitle:"كيف يعمل الأمر", faqTitle:"إجابات صريحة",
+ contactTitle:"ابدأ المحادثة",
+ contactSub:"أخبرني عن عمليتك. ستتلقى رداً بمدى الملاءمة بصدق والنطاق والخطوات التالية — لا نص مبيعات. أرفق درجة جاهزيتك إن شغّلت الفاحص.",
+ fName:"اسمك", fOrg:"الجهة", fCountry:"الدولة", fOperation:"نوع العملية",
+ fPackage:"الباقة المهتم بها", fMessage:"ما الذي تطلقه أو ترثه أو تُدقَّق عليه؟",
+ fAttach:"إرفاق درجة جاهزيتي وأهم فجواتي", sendEmail:"إرسال بالبريد",
+ mailtoNote:"هذا يفتح تطبيق بريدك موجهاً إلى majedja01@gmail.com مع تعبئة التفاصيل أعلاه — راجعها وأرسلها من هناك. لا يُرسل شيء من هذه الصفحة.",
+ chEmail:"البريد", writeEmail:"اكتب بريداً", altShatla:"متجر شتلة", openStore:"افتح المتجر", copyHandle:"نسخ الحساب",
+ refsTitle:"المراجع العامة خلف قوائم الفحص",
+ footerNote:"إرشاد عام فقط، مبني على المصادر العامة أعلاه. متطلبات جهتك التنظيمية الوطنية ودليل مطارك يتقدمان على أي شيء في هذه الصفحة. لا شيء هنا معتمد من أو تابع لأي مشغّل مطار أو شركة طيران أو ICAO أو IATA."
+}};
+
+var WHO = [
+ {tag:{en:"New operator",ar:"مشغّل جديد"},title:{en:"New airport operator",ar:"مشغّل مطار جديد"},
+  body:{en:"You inherited an airfield, a team and a folder of SOPs written for someone else. You need to know what an auditor will find before they do.",
+        ar:"ورثت مطاراً وفريقاً ومجلد إجراءات كُتب لغيرك. تحتاج أن تعرف ما سيجده المدقق قبل أن يجده."}},
+ {tag:{en:"Ground handling",ar:"خدمات أرضية"},title:{en:"Small ground handler",ar:"شركة خدمات أرضية صغيرة"},
+  body:{en:"Airlines audit you against IGOM-style ramp standards. One weak station file can cost you the contract you just won.",
+        ar:"شركات الطيران تدققك وفق معايير ساحة بأسلوب IGOM. ملف محطة واحد ضعيف قد يكلّفك العقد الذي فزت به للتو."}},
+ {tag:{en:"Growing airport",ar:"مطار ينمو"},title:{en:"Regional airport, growing up",ar:"مطار إقليمي ينمو"},
+  body:{en:"Traffic is coming and the old informal way of working won't survive it. Formalise FOD, visual aids and training before the findings do it for you.",
+        ar:"الحركة قادمة والطريقة غير الرسمية القديمة لن تصمد. نظّم FOD والمساعدات البصرية والتدريب قبل أن تفرضها النتائج عليك."}}
+];
+
+var CREDS = [
+ {en:"Aircraft Maintenance Engineering degree — Samara University, 2023",
+  ar:"شهادة هندسة صيانة الطائرات — جامعة سامارا، 2023"},
+ {en:"CAMO Planning Engineer, FlyDar Aviation (Apr–Nov 2026) — airworthiness records, planning discipline, audit trails",
+  ar:"مهندس تخطيط CAMO في FlyDar Aviation (أبريل–نوفمبر 2026) — سجلات صلاحية الطيران وانضباط التخطيط ومسارات التدقيق"},
+ {en:"Airside SOP adaptation experience — FOD control & visual aids for a first-time operator (genericized; no operator material shared)",
+  ar:"خبرة تكييف إجراءات منطقة العمليات — التحكم بـFOD والمساعدات البصرية لمشغّل لأول مرة (بشكل عام؛ دون مشاركة مواد أي مشغّل)"}
+];
+
+var PACKAGES = [
+ {id:"audit",price:"$499",featured:false,
+  name:{en:"SOP Audit",ar:"تدقيق الإجراءات"},
+  blurb:{en:"A written gap report on the SOPs you actually have — before an airline or regulator writes theirs.",
+         ar:"تقرير فجوات مكتوب عن إجراءاتك الفعلية — قبل أن تكتب شركة الطيران أو الجهة التنظيمية تقريرها."},
+  features:[
+   {en:"Review of up to 6 SOPs / manual sections you supply",ar:"مراجعة حتى 6 إجراءات أو أقسام دليل تقدمها"},
+   {en:"Findings graded by severity with evidence references",ar:"نتائج مصنفة بالخطورة مع مراجع الأدلة"},
+   {en:"Prioritised fix list: 30 / 60 / 90 days",ar:"قائمة إصلاح بالأولوية: 30 / 60 / 90 يوماً"},
+   {en:"Decisions register seeded with your open questions",ar:"سجل قرارات مبدوء بأسئلتك المفتوحة"},
+   {en:"60-minute walkthrough call, English or Arabic",ar:"مكالمة شرح 60 دقيقة، بالإنجليزية أو العربية"}]},
+ {id:"launch_kit",price:"$2,500",featured:true,
+  name:{en:"Airside Launch Kit",ar:"حقيبة إطلاق منطقة العمليات"},
+  blurb:{en:"The full build for a first-time or small operator: SOPs adapted to your airfield, installed with your team.",
+         ar:"البناء الكامل لمشغّل لأول مرة أو صغير: إجراءات مكيّفة مع مطارك ومُركّبة مع فريقك."},
+  features:[
+   {en:"Everything in the SOP Audit",ar:"كل ما في تدقيق الإجراءات"},
+   {en:"FOD control SOP + visual-aids / restricted-area SOP, adapted to your layout",ar:"إجراء التحكم بـFOD وإجراء المساعدات البصرية والمناطق المقيدة، مكيّفة مع مخططك"},
+   {en:"Field checklists: stand, FOD walk, visual-aids inspection",ar:"قوائم ميدانية: الموقف وجولة FOD وتفتيش المساعدات البصرية"},
+   {en:"Training matrix + records tracker with expiry alerts",ar:"مصفوفة تدريب ومتتبع سجلات بتنبيهات الانتهاء"},
+   {en:"Decisions register run with you to closure, 90 days",ar:"إدارة سجل القرارات معك حتى الإغلاق، 90 يوماً"},
+   {en:"Mock audit at day 90 against the original gap report",ar:"تدقيق تجريبي في اليوم 90 مقابل تقرير الفجوات الأصلي"},
+   {en:"Add draft training packs: Aviation Basics +$499 · Safety Induction +$599 · SMS Basics +$799",ar:"أضف حزم مواد التدريب المسودة: أساسيات الطيران +499 دولاراً · تعريف السلامة +599 دولاراً · أساسيات SMS +799 دولاراً"}]}
+];
+
+var BUNDLES = [
+ {id:"founding_bundle",price:"$3,750",separately:"$4,298",badge:null,
+  name:{en:"Founding bundle — Launch Kit + safety & SMS packs",ar:"الحزمة التأسيسية — حقيبة الإطلاق + حزمتا السلامة وSMS"},
+  body:{en:"Adapted FOD and visual-aids SOPs, field checklists and the decisions register run with you for 90 days, plus the Airside Safety Induction and SMS Basics draft packs for your trainer to localise and deliver.",
+        ar:"إجراءات FOD والمساعدات البصرية مكيّفة، وقوائم فحص ميدانية، وسجل قرارات يُدار معك 90 يوماً، إضافة إلى حزمتي تعريف سلامة منطقة العمليات وأساسيات SMS المسودة ليكيّفهما مدربك ويقدمهما."}},
+ {id:"all_in_bundle",price:"$4,250",separately:"$4,997",badge:"allInBadge",
+  name:{en:"All-in bundle — Launch Kit + all three training packs",ar:"الحزمة الشاملة — حقيبة الإطلاق + حزم التدريب الثلاث"},
+  body:{en:"Everything: the Launch Kit plus all three draft training packs — Aviation Basics, Airside Safety Induction and SMS Basics — so new joiners learn the language, the airside rules and the safety system from one consistent set.",
+        ar:"كل شيء: حقيبة الإطلاق إضافة إلى حزم مواد التدريب المسودة الثلاث — أساسيات الطيران وتعريف سلامة منطقة العمليات وأساسيات SMS — ليتعلم الموظفون الجدد اللغة وقواعد منطقة العمليات ونظام السلامة من مجموعة واحدة متسقة."}}
+];
+
+var PROCESS = [
+ {title:{en:"Enquire",ar:"استفسر"},body:{en:"Send the email below with your score attached. Honest fit check first — if I'm not the right person, I'll say so.",ar:"أرسل البريد أدناه مع درجتك. فحص ملاءمة صادق أولاً — إن لم أكن الشخص المناسب سأقول ذلك."}},
+ {title:{en:"Scope in writing",ar:"نطاق مكتوب"},body:{en:"Documents, deliverables, dates and flat price agreed before any work or payment.",ar:"الوثائق والمخرجات والتواريخ والسعر الثابت تُتفق قبل أي عمل أو دفع."}},
+ {title:{en:"Review & build",ar:"المراجعة والبناء"},body:{en:"Your SOPs reviewed against public ICAO/IATA guidance and your regulator's requirements — generic method, your airfield.",ar:"تُراجع إجراءاتك مقابل إرشادات ICAO/IATA العامة ومتطلبات جهتك التنظيمية — منهج عام، ومطارك أنت."}},
+ {title:{en:"Walkthrough",ar:"الشرح والتسليم"},body:{en:"Findings and fixes walked through with your team, decisions registered with owners and dates.",ar:"تُشرح النتائج والإصلاحات مع فريقك، وتُسجل القرارات بمسؤولين وتواريخ."}}
+];
+
+var FAQ = [
+ {q:{en:"Do you certify or approve our operation?",ar:"هل تعتمد عمليتنا أو تصادق عليها؟"},
+  a:{en:"No — and be wary of anyone who promises that. Certification belongs to your regulator; airline acceptance belongs to the airline. I make sure your documentation and evidence are ready for both.",
+     ar:"لا — واحذر ممن يعدك بذلك. الاعتماد لجهتك التنظيمية وقبول شركة الطيران لها. أنا أضمن أن وثائقك وأدلتك جاهزة لكليهما."}},
+ {q:{en:"Are the training packs accredited courses with certificates?",ar:"هل حزم التدريب دورات معتمدة بشهادات؟"},
+  a:{en:"No. They are editable draft training materials built on generic public ICAO/IATA themes — not an accredited course, no certificates are issued, and they are not regulatory approval. Your qualified trainer or safety manager adapts them to your airfield, delivers them and approves the final content; your local regulation always prevails.",
+     ar:"لا. هي مواد تدريب مسودة قابلة للتحرير مبنية على مواضيع عامة من إرشادات ICAO/IATA المنشورة — ليست دورة معتمدة ولا تُصدر شهادات وليست اعتماداً تنظيمياً. مدربك المؤهل أو مدير السلامة لديك يكيّفها مع مطارك ويقدمها ويعتمد محتواها النهائي؛ ومتطلبات جهتك التنظيمية المحلية هي المرجع دائماً."}},
+ {q:{en:"Is the work remote?",ar:"هل العمل عن بُعد؟"},
+  a:{en:"Yes. Document review, SOP adaptation and walkthroughs run over calls and shared files, in English or Arabic. Your team keeps operational control at all times.",
+     ar:"نعم. مراجعة الوثائق وتكييف الإجراءات والشرح تتم عبر المكالمات والملفات المشتركة، بالإنجليزية أو العربية. فريقك يحتفظ بالسيطرة التشغيلية دائماً."}},
+ {q:{en:"What do you need from us to start?",ar:"ما الذي تحتاجه منا للبدء؟"},
+  a:{en:"Your current SOPs or manual sections, your aerodrome layout if you have one, and the audit or deadline you're working toward. Gaps in what you can supply are themselves a finding.",
+     ar:"إجراءاتك الحالية أو أقسام الدليل ومخطط المطار إن وجد والتدقيق أو الموعد الذي تعمل نحوه. الفجوات فيما تستطيع تقديمه هي بحد ذاتها نتيجة."}},
+ {q:{en:"How does payment work?",ar:"كيف يتم الدفع؟"},
+  a:{en:"No payment is taken on this page. Scope and terms are agreed in writing first, with a method that works for both sides confirmed before work begins.",
+     ar:"لا يُؤخذ دفع في هذه الصفحة. يُتفق على النطاق والشروط كتابةً أولاً، مع تأكيد وسيلة تناسب الطرفين قبل بدء العمل."}}
+];
+
+var OPERATIONS = [
+ {v:"Airport operator",en:"Airport operator",ar:"مشغّل مطار"},
+ {v:"Ground handler",en:"Ground handler",ar:"شركة خدمات أرضية"},
+ {v:"Airline station",en:"Airline station",ar:"محطة شركة طيران"},
+ {v:"Other",en:"Other",ar:"أخرى"}
+];
+var PACKAGE_OPTIONS = [
+ {v:"SOP Audit — $499",en:"SOP Audit — $499",ar:"تدقيق الإجراءات — 499 دولاراً"},
+ {v:"Airside Launch Kit — $2,500",en:"Airside Launch Kit — $2,500",ar:"حقيبة إطلاق منطقة العمليات — 2,500 دولار"},
+ {v:"Aviation Basics Induction Pack — $699 standalone / +$499 with Launch Kit",en:"Aviation Basics Induction Pack — $699 standalone / +$499 with Launch Kit",ar:"حزمة تعريف أساسيات الطيران — 699 دولاراً منفردة / +499 مع حقيبة الإطلاق"},
+ {v:"Airside Safety Induction Pack — $799 standalone / +$599 with Launch Kit",en:"Airside Safety Induction Pack — $799 standalone / +$599 with Launch Kit",ar:"حزمة تعريف سلامة منطقة العمليات — 799 دولاراً منفردة / +599 مع حقيبة الإطلاق"},
+ {v:"SMS Basics Workshop Pack — $999 standalone / +$799 with Launch Kit",en:"SMS Basics Workshop Pack — $999 standalone / +$799 with Launch Kit",ar:"حزمة ورشة أساسيات SMS — 999 دولاراً منفردة / +799 مع حقيبة الإطلاق"},
+ {v:"Founding bundle — $3,750",en:"Founding bundle — Launch Kit + safety & SMS packs — $3,750",ar:"الحزمة التأسيسية — حقيبة الإطلاق + حزمتا السلامة وSMS — 3,750 دولاراً"},
+ {v:"All-in bundle — $4,250",en:"All-in bundle — Launch Kit + all three packs — $4,250",ar:"الحزمة الشاملة — حقيبة الإطلاق + الحزم الثلاث — 4,250 دولاراً"},
+ {v:"Custom engagement",en:"Custom engagement",ar:"تعاقد مخصص"},
+ {v:"Not sure yet",en:"Not sure yet",ar:"غير متأكد بعد"}
+];
+</script>
+<script>
+"use strict";
+var lang = "en";
+var answers = {};           // qid -> 2 | 1 | 0 | "na"  (in-memory only)
+var ticks = {};             // checklist item id -> true
+var checklistTab = "fod";
+var sampleTab = "gap";
+
+function t(){ return UI[lang]; }
+function L(x){ return x[lang]; }
+function esc(s){ return String(s).replace(/[&<>"']/g, function(c){
+  return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+function $(id){ return document.getElementById(id); }
+
+function stats(){
+  var earned=0, possible=0, answered=0, perDomain={};
+  DATA.DOMAINS.forEach(function(d){
+    var e=0,p=0;
+    d.questions.forEach(function(q){
+      var a=answers[q.id];
+      if(a===undefined) return;
+      answered++;
+      if(a==="na") return;
+      e+=a; p+=2;
+    });
+    perDomain[d.id]= p? Math.round(e/p*100) : null;
+    earned+=e; possible+=p;
+  });
+  return { score: possible? Math.round(earned/possible*100) : null,
+           answered: answered, perDomain: perDomain };
+}
+function band(score){
+  if(score===null) return t().heroBoardEmpty;
+  if(score<40) return t().bandCritical;
+  if(score<70) return t().bandDeveloping;
+  if(score<90) return t().bandNearly;
+  return t().bandStrong;
+}
+function scoreColor(score){
+  if(score===null) return "#3a4656";
+  if(score>=70) return "#2fbf71";
+  if(score>=40) return "#f5c518";
+  return "#ff6b1a";
+}
+function topFixes(){
+  var missing=[], partial=[];
+  DATA.DOMAINS.forEach(function(d){ d.questions.forEach(function(q){
+    if(answers[q.id]===0) missing.push(q);
+    else if(answers[q.id]===1) partial.push(q);
+  });});
+  return missing.concat(partial).slice(0,5);
+}
+
+function renderStatic(){
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang==="ar" ? "rtl" : "ltr";
+  document.title = lang==="ar"
+    ? "حقيبة إطلاق منطقة العمليات — جاهزية الإجراءات لمشغّلي المطارات الصغار وشركات الخدمات الأرضية"
+    : "Airside Launch Kit — SOP readiness for small airport operators & ground handlers";
+  $("langEn").setAttribute("aria-pressed", lang==="en");
+  $("langAr").setAttribute("aria-pressed", lang==="ar");
+  document.querySelectorAll("[data-i18n]").forEach(function(el){
+    var k=el.getAttribute("data-i18n");
+    if(t()[k]) el.textContent=t()[k];
+  });
+  $("whoGrid").innerHTML = WHO.map(function(w){
+    return '<div class="card"><span class="tag">'+esc(L(w.tag))+'</span><h3>'+esc(L(w.title))+
+      '</h3><p>'+esc(L(w.body))+'</p></div>';
+  }).join("");
+  $("credList").innerHTML = CREDS.map(function(c){ return "<li>"+esc(L(c))+"</li>"; }).join("");
+  $("processGrid").innerHTML = PROCESS.map(function(s,i){
+    return '<div class="card step"><div class="n">'+(i+1)+'</div><h3>'+esc(L(s.title))+
+      '</h3><p>'+esc(L(s.body))+'</p></div>';
+  }).join("");
+  $("faqList").innerHTML = FAQ.map(function(f){
+    return "<details><summary>"+esc(L(f.q))+"</summary><p>"+esc(L(f.a))+"</p></details>";
+  }).join("");
+  var opSel=$("fOperation"), curOp=opSel.value;
+  opSel.innerHTML = OPERATIONS.map(function(o){
+    return '<option value="'+esc(o.v)+'">'+esc(L(o))+"</option>"; }).join("");
+  if(curOp) opSel.value=curOp;
+  var pkSel=$("fPackage"), curPk=pkSel.value;
+  pkSel.innerHTML = PACKAGE_OPTIONS.map(function(o){
+    return '<option value="'+esc(o.v)+'">'+esc(L(o))+"</option>"; }).join("");
+  if(curPk) pkSel.value=curPk;
+}
+
+function renderChecker(){
+  var opts=[["2",t().ansInPlace],["1",t().ansPartial],["0",t().ansMissing],["na",t().ansNa]];
+  $("domains").innerHTML = DATA.DOMAINS.map(function(d){
+    return '<div class="card domain"><div class="domain-head"><h3>'+esc(L(d.title))+
+      '</h3><span class="ref">'+esc(L(d.reference))+'</span></div>'+
+      d.questions.map(function(q){
+        return '<div class="q"><p>'+esc(L(q.text))+'</p><div class="answers" role="group" aria-label="'+esc(L(q.text))+'">'+
+          opts.map(function(o){
+            var pressed = String(answers[q.id])===o[0];
+            return '<button type="button" data-q="'+q.id+'" data-v="'+o[0]+'" aria-pressed="'+pressed+'">'+esc(o[1])+"</button>";
+          }).join("")+"</div></div>";
+      }).join("")+"</div>";
+  }).join("");
+  document.querySelectorAll(".answers button").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var v=btn.getAttribute("data-v");
+      answers[btn.getAttribute("data-q")] = v==="na" ? "na" : Number(v);
+      renderChecker(); renderScore(); updateMailto();
+    });
+  });
+}
+
+function renderScore(){
+  var s=stats();
+  $("heroScore").textContent = s.score===null ? "—" : s.score;
+  $("heroScoreUnit").textContent = s.score===null ? "" : "/ 100";
+  $("heroBand").textContent = band(s.score);
+  var arc=$("heroArc"), C=326.7;
+  arc.setAttribute("stroke-dashoffset", C - C*(s.score||0)/100);
+  arc.setAttribute("stroke", scoreColor(s.score));
+  $("heroDial").setAttribute("aria-label", t().scoreLabel+": "+(s.score===null?"—":s.score+"/100"));
+
+  $("scoreNum").textContent = s.score===null ? "—" : s.score;
+  $("scoreUnit").textContent = s.score===null ? "" : "/ 100";
+  var meter=$("scoreMeter");
+  meter.style.width=(s.score||0)+"%";
+  meter.style.background=scoreColor(s.score);
+  $("scoreBand").textContent = s.answered ? band(s.score) : "";
+  $("scoreMeta").textContent = s.answered+"/24 "+t().answered+
+    (s.answered>0 && s.answered<24 ? " · "+t().provisional : "");
+
+  $("domainBars").innerHTML = DATA.DOMAINS.map(function(d){
+    var v=s.perDomain[d.id];
+    return '<div class="dbar"><div class="row"><span>'+esc(L(d.title))+'</span><span>'+
+      (v===null?"—":v+"%")+'</span></div><div class="track"><i style="width:'+(v||0)+
+      '%;background:'+scoreColor(v)+'"></i></div></div>';
+  }).join("");
+
+  var fixes=topFixes();
+  $("topFixes").innerHTML = !s.answered
+    ? "<li style='list-style:none;margin-inline-start:-20px'>"+esc(t().topFixesEmpty)+"</li>"
+    : fixes.length
+      ? fixes.map(function(q){ return "<li>"+esc(L(q.fix))+"</li>"; }).join("")
+      : "<li style='list-style:none;margin-inline-start:-20px'>"+esc(t().noGaps)+"</li>";
+
+  var rec=$("recBox");
+  if(s.score===null){ rec.hidden=true; }
+  else{
+    rec.hidden=false;
+    $("recText").textContent = s.score<70 ? t().recKit : s.score<90 ? t().recAudit : t().recStrong;
+  }
+}
+
+function currentChecklist(){
+  return checklistTab==="fod" ? DATA.FOD_CHECKLIST : DATA.RESTRICTED_CHECKLIST;
+}
+function renderChecklists(){
+  $("tabFod").setAttribute("aria-pressed", checklistTab==="fod");
+  $("tabRestricted").setAttribute("aria-pressed", checklistTab==="restricted");
+  var groups=currentChecklist(), total=0, done=0;
+  $("checklistGrid").innerHTML = groups.map(function(g){
+    return '<div class="card cl-group"><h3>'+esc(L(g.title))+'</h3><ul class="cl-items">'+
+      g.items.map(function(it){
+        total++; if(ticks[it.id]) done++;
+        return '<li><button type="button" data-tick="'+it.id+'" aria-pressed="'+!!ticks[it.id]+
+          '"><span class="box" aria-hidden="true">'+(ticks[it.id]?"✓":"")+
+          '</span><span class="txt">'+esc(L(it.text))+"</span></button></li>";
+      }).join("")+"</ul></div>";
+  }).join("");
+  $("clCount").textContent = done+"/"+total+" "+t().done;
+  document.querySelectorAll("[data-tick]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var id=btn.getAttribute("data-tick");
+      ticks[id]=!ticks[id];
+      renderChecklists();
+    });
+  });
+  $("decisions").innerHTML = DATA.SAMPLE_DECISIONS.map(function(d){
+    var label = d.status==="open"?t().statusOpen:d.status==="decided"?t().statusDecided:t().statusBlocked;
+    return '<div class="card decision"><div><b>'+esc(L(d.title))+'</b><div class="owner">'+
+      esc(t().sampleBadge)+" · "+esc(t().ownerLabel)+": "+esc(L(d.owner))+
+      '</div></div><span class="pill '+d.status+'">'+esc(label)+"</span></div>";
+  }).join("");
+}
+
+function renderSamples(){
+  document.querySelectorAll("[data-sample]").forEach(function(b){
+    b.setAttribute("aria-pressed", b.getAttribute("data-sample")===sampleTab);
+  });
+  var body=$("sampleBody");
+  if(sampleTab==="gap"){
+    body.innerHTML = "<table><thead><tr><th>"+esc(t().colFinding)+"</th><th>"+esc(t().colSeverity)+
+      "</th><th>"+esc(t().colRecommendation)+"</th></tr></thead><tbody>"+
+      DATA.SAMPLE_GAP_ROWS.map(function(r){
+        var high = r.severity.en==="High";
+        return "<tr><td>"+esc(L(r.finding))+'</td><td class="sev '+(high?"high":"med")+'">'+
+          esc(L(r.severity))+"</td><td>"+esc(L(r.recommendation))+"</td></tr>";
+      }).join("")+"</tbody></table>";
+  } else if(sampleTab==="sop"){
+    body.innerHTML = '<div class="card"><ol class="outline" style="list-style:none;padding-inline-start:0">'+
+      DATA.SAMPLE_SOP_OUTLINE.map(function(x){ return "<li>"+esc(L(x))+"</li>"; }).join("")+"</ol></div>";
+  } else {
+    body.innerHTML = '<div class="grid3">'+DATA.SAMPLE_PLAN.map(function(p){
+      return '<div class="card"><h3>'+esc(L(p.phase))+'</h3><ul class="plain">'+
+        p.items.map(function(i){ return "<li>"+esc(L(i))+"</li>"; }).join("")+"</ul></div>";
+    }).join("")+"</div>";
+  }
+}
+
+function renderPacks(){
+  // Safety first, then SMS, then basics — matches the pricing conversation.
+  var order=["induction_pack","sms_pack","aviation_basics_pack"];
+  var packs=DATA.TRAINING_PACKS.slice().sort(function(a,b){
+    return order.indexOf(a.id)-order.indexOf(b.id); });
+  $("packGrid").innerHTML = packs.map(function(p){
+    return '<div class="card pack"><span class="tag">'+p.modules.length+" "+esc(t().modulesWord)+
+      '</span><h3>'+esc(L(p.name))+'</h3><p>'+esc(L(p.tagline))+'</p>'+
+      '<p class="price" style="margin-top:16px">'+esc(p.standalonePrice)+
+      " <small>"+esc(t().standaloneLabel)+"</small></p>"+
+      '<p class="addon">'+esc(p.addonPrice)+" "+esc(t().addonLabel)+"</p>"+
+      "<p style='margin-top:16px'><b style='color:var(--text)'>"+esc(t().deliverablesLabel)+"</b></p><ul>"+
+      p.deliverables.map(function(d){ return "<li>"+esc(L(d))+"</li>"; }).join("")+"</ul>"+
+      "<details><summary>"+esc(t().modulesLabel)+" ("+p.modules.length+")</summary>"+
+      p.modules.map(function(m){
+        return '<div class="mod"><b>'+esc(L(m.title))+"</b><ul>"+
+          m.topics.map(function(x){ return "<li>"+esc(L(x))+"</li>"; }).join("")+"</ul></div>";
+      }).join("")+"</details></div>";
+  }).join("");
+}
+
+function renderPricing(){
+  $("pkgGrid").innerHTML = PACKAGES.map(function(p){
+    return '<div class="card pkg'+(p.featured?" featured":"")+'">'+
+      (p.featured?'<span class="tag" style="background:var(--accent);color:var(--on-accent)">'+esc(t().mostChosen)+"</span>":"")+
+      "<h3>"+esc(L(p.name))+'</h3><p class="price">'+esc(p.price)+
+      " <small>"+esc(t().perEngagement)+"</small></p><p style='margin-top:10px'>"+esc(L(p.blurb))+"</p><ul>"+
+      p.features.map(function(f){ return "<li>"+esc(L(f))+"</li>"; }).join("")+"</ul>"+
+      '<button type="button" class="btn '+(p.featured?"btn-accent":"btn-dark")+
+      '" data-choose="'+esc(p.id)+'">'+esc(t().choosePackage)+"</button></div>";
+  }).join("");
+  $("bundleGrid").innerHTML = BUNDLES.map(function(b){
+    return '<div class="card bundle"><div>'+
+      (b.badge?'<span class="tag" style="background:var(--accent);color:var(--on-accent)">'+esc(t()[b.badge])+"</span>":"")+
+      "<h3>"+esc(L(b.name))+"</h3><p>"+esc(L(b.body))+" "+esc(t().separately)+": "+esc(b.separately)+
+      '.</p></div><div class="price">'+esc(b.price)+
+      '<br><button type="button" class="btn btn-accent" data-choose="'+esc(b.id)+'">'+
+      esc(t().bundleCta)+"</button></div></div>";
+  }).join("");
+  document.querySelectorAll("[data-choose]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var map={audit:0,launch_kit:1,founding_bundle:5,all_in_bundle:6};
+      var idx=map[btn.getAttribute("data-choose")];
+      if(idx!==undefined) $("fPackage").selectedIndex=idx;
+      updateMailto();
+      document.getElementById("start").scrollIntoView({behavior:"smooth"});
+    });
+  });
+}
+
+function updateMailto(){
+  var s=stats();
+  var lines=[];
+  var name=$("fName").value.trim(), org=$("fOrg").value.trim(),
+      country=$("fCountry").value.trim(), msg=$("fMessage").value.trim();
+  lines.push("Name: "+(name||"—"));
+  lines.push("Organisation: "+(org||"—"));
+  if(country) lines.push("Country: "+country);
+  lines.push("Operation type: "+$("fOperation").value);
+  lines.push("Package interest: "+$("fPackage").value);
+  if($("fAttach").checked && s.score!==null){
+    lines.push("");
+    lines.push("Readiness score: "+s.score+"/100 ("+s.answered+"/24 answered)");
+    DATA.DOMAINS.forEach(function(d){
+      var v=s.perDomain[d.id];
+      lines.push("- "+d.title.en+": "+(v===null?"not scored":v+"%"));
+    });
+    var fixes=topFixes();
+    if(fixes.length){
+      lines.push("Top gaps to fix first:");
+      fixes.forEach(function(q,i){ lines.push((i+1)+". "+q.fix.en); });
+    }
+  }
+  if(msg){ lines.push(""); lines.push(msg); }
+  var subject="Airside Launch Kit enquiry"+(org?" — "+org:"");
+  $("mailtoBtn").href="mailto:majedja01@gmail.com?subject="+
+    encodeURIComponent(subject)+"&body="+encodeURIComponent(lines.join("\n"));
+}
+
+function copyText(text, btn){
+  var original=btn.textContent;
+  function done(){ btn.textContent=t().copied;
+    setTimeout(function(){ btn.textContent=original; },2000); }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done).catch(function(){ fallback(); });
+  } else fallback();
+  function fallback(){
+    var ta=document.createElement("textarea");
+    ta.value=text; ta.style.position="fixed"; ta.style.opacity="0";
+    document.body.appendChild(ta); ta.select();
+    try{ document.execCommand("copy"); done(); }catch(e){}
+    document.body.removeChild(ta);
+  }
+}
+
+function renderAll(){
+  renderStatic(); renderChecker(); renderScore();
+  renderChecklists(); renderSamples(); renderPacks(); renderPricing();
+  updateMailto();
+}
+
+$("langEn").addEventListener("click", function(){ lang="en"; renderAll(); });
+$("langAr").addEventListener("click", function(){ lang="ar"; renderAll(); });
+$("resetChecker").addEventListener("click", function(){
+  answers={}; renderChecker(); renderScore(); updateMailto();
+});
+$("tabFod").addEventListener("click", function(){ checklistTab="fod"; renderChecklists(); });
+$("tabRestricted").addEventListener("click", function(){ checklistTab="restricted"; renderChecklists(); });
+$("resetList").addEventListener("click", function(){
+  currentChecklist().forEach(function(g){ g.items.forEach(function(it){ delete ticks[it.id]; }); });
+  renderChecklists();
+});
+$("copyChecklist").addEventListener("click", function(){
+  var title = checklistTab==="fod" ? t().tabFod : t().tabRestricted;
+  var lines=[title+" — Airside Launch Kit",""];
+  currentChecklist().forEach(function(g){
+    lines.push(L(g.title));
+    g.items.forEach(function(it){
+      lines.push((ticks[it.id]?"[x] ":"[ ] ")+L(it.text));
+    });
+    lines.push("");
+  });
+  copyText(lines.join("\n"), this);
+});
+document.querySelectorAll("[data-sample]").forEach(function(b){
+  b.addEventListener("click", function(){ sampleTab=b.getAttribute("data-sample"); renderSamples(); });
+});
+$("copyHandle").addEventListener("click", function(){ copyText("@majed_on_the_ramp", this); });
+["fName","fOrg","fCountry","fOperation","fPackage","fMessage","fAttach"].forEach(function(id){
+  $(id).addEventListener("input", updateMailto);
+  $(id).addEventListener("change", updateMailto);
+});
+$("enquiryForm").addEventListener("submit", function(e){ e.preventDefault(); });
+
+renderAll();
+</script>
+</body>
+</html>
